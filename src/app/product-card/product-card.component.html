@@ -1,0 +1,28 @@
+<article class="product-card">
+    <img 
+    [src]= "product.imgSrc" 
+    alt="" 
+    class="product-card-image"
+    />
+    
+        <div class="product-card-footer d-flex align-items-center justify-content-between gap-2">
+        <div class="product-card-content">
+        <a
+        [routerLink]="['/product', product.id]"
+        class="product-card-link stretched-link"
+        >
+            <p class="product-card-title">{{ product.title }}</p>
+        </a>
+
+            <p class="product-card-price d-flex align-items-baseline flex-wrap gap-1 m-0">
+            <span class="price-amount" dir="ltr">{{ product.price }}</span>
+            <span class="price-currency">أوقية جديدة</span>
+            </p>
+        </div>
+
+        <like class="flex-shrink-0" [nbLikes]="product.nbLikes"></like>
+    </div>
+  
+    
+
+</article>

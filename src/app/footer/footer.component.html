@@ -1,0 +1,39 @@
+<footer class="site-footer">
+    <div class="container-fluid">
+        <div class="row g-4">
+            <div class="footer-band col-12 col-lg-2">
+                <img
+                 src="/icons/logo_default.png" 
+                 alt="بيشري — BICHRI"
+                 class="footer-logo"
+                 >
+            </div>
+            @for (group of footerGroups; track group.title) {
+                <div class="col-12 col-sm-4 col-lg">
+                    <nav [attr.aria-label]="group.title">
+                        <h2 class="footer-heading">
+                            {{group.title}}
+                        </h2>
+                        <ul class="footer-links list-unstyled m-0 p-0">
+                            @for (link of group.links; track link) {
+                                <li>
+                                    <a href="#" class="footer-link">
+                                        {{link}}
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                </div>
+            }
+
+        </div>
+        <div
+      class="footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-center"
+    >
+      <p class="m-0">© 2026 بيشري. جميع الحقوق محفوظة.</p>
+      <a href="#" class="footer-link">الشروط والأحكام</a>
+      <a href="#" class="footer-link">سياسة الخصوصية</a>
+    </div>
+    </div>
+</footer>

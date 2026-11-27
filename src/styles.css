@@ -1,0 +1,70 @@
+/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.heading-primary {
+  font-family: 'Thmanyah Serif Display', serif;
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: normal;
+  letter-spacing: 0;
+}
+html {
+  background-color: var(--color-accent1);
+}
+body {
+  background-color: var(--color-white);
+}
+:root {
+  /* Declaring Colors */
+  --color-accent1: #25ffab;
+  --color-accent2: #5574ff;
+  --color-accent3: #313c6b;
+  --color-accent4: #b1ffe1;
+
+  --color-white: #ffffff;
+  --color-black: #101a2c;
+  --bs-body-color: var(--color-black);
+  --color-semi-white: #f1f1f1;
+  --color-red: #c30a29;
+  --color-grey: #d9d9d9;
+
+  /* fonts */
+  --font-body: 'Thmanyah Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.btn-light {
+  --bs-btn-color: var(--color-black);
+  --bs-btn-hover-color: var(--color-black);
+  --bs-btn-active-color: var(--color-black);
+  --bs-btn-disabled-color: var(--color-black);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

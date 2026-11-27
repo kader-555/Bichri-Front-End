@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+.closing-section {
+  background-color: var(--color-black);
+  color: var(--color-semi-white);
+  padding: 40px 28px;
+}
+
+.closing-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.closing-title {
+  margin: 0;
+  font-family: 'Thmanyah Serif Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.closing-highlight {
+  color: var(--color-accent1);
+}
+
+.closing-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.benefits-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+
+.closing-section-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.closing-browse,
+.closing-sell {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 8px;
+  color: var(--color-black);
+}
+
+.closing-browse {
+  background-color: var(--color-semi-white);
+}
+
+.closing-sell {
+  background-color: var(--color-accent1);
+}
+
+.closing-browse:hover,
+.closing-sell:hover {
+  background-color: var(--color-accent4);
+}
+
+.closing-visual {
+  display: flex;
+  justify-content: center;
+}
+
+#closing-illustration {
+  display: block;
+  width: 100%;
+  max-width: 641px;
+  height: auto;
+}
+
+@media (max-width: 991.98px) {
+  .closing-section {
+    padding: 32px 12px;
+  }
+
+  .closing-title {
+    font-size: 26px;
+  }
+}

@@ -1,0 +1,46 @@
+:host {
+  display: inline-block;
+}
+.like {
+  gap: 1px;
+}
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-black);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.like-button .bi {
+  display: block;
+  line-height: 1;
+}
+
+.like-button:hover {
+  background-color: var(--color-semi-white);
+}
+
+.like-button.is-liked {
+  color: var(--color-accent1);
+}
+
+.like-button:focus-visible {
+  outline: 2px solid var(--color-accent2);
+  outline-offset: 2px;
+}
+
+.like-text {
+  color: var(--color-black);
+  font-size: 10px;
+  line-height: 1.2;
+  opacity: 0.6;
+}

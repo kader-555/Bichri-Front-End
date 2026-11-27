@@ -1,0 +1,21 @@
+<div class="like d-inline-flex align-items-center flex-column">
+  <button
+    type="button"
+    class="like-button"
+    [class.is-liked]="isLiked"
+    [attr.aria-pressed]="isLiked"
+    aria-label="أعجبني"
+    (click)="onLike()"
+  >
+    <i
+      class="bi"
+      [ngClass]="{
+        'bi-heart': !isLiked,
+        'bi-heart-fill': isLiked
+      }"
+      aria-hidden="true"
+    ></i>
+  </button>
+
+  <span class="like-text">{{ nbLikes }}</span>
+</div>

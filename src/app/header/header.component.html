@@ -1,0 +1,28 @@
+<header class="site-header" dir="rtl">
+  <div class="container-fluid d-flex align-items-center gap-4">
+    <!-- Logo -->
+    <a routerLink="">
+      <img src="/icons/logo_default.png" alt="بيشري - الرئيسية" class="header-logo" />
+    </a>
+    <!-- Search -->
+    <form role="search" class="header-search d-flex flex-grow-1 gap-2">
+      <label for="header-search" class="visually-hidden"> البحث عن المنتجات </label>
+      <input
+        id="header-search"
+        type="search"
+        name="q"
+        class="form-control"
+        placeholder="ابحث عن أي شيء..."
+      />
+      <button type="submit" class="btn btn-light search-btn">
+        ابحث
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+    </form>
+
+    <a routerLink="/login" class="login-btn btn btn-light text-nowrap" aria-label="تسجيل الدخول">
+      <span class="login-text">سجل الدخول</span>
+      <img class="login-icon" src="/icons/login_icon.png" alt="التسجيل" />
+    </a>
+  </div>
+</header>

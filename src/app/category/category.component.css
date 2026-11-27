@@ -1,0 +1,16 @@
+:host{
+    display: block;
+}
+.category-nav {
+    background-color: var(--color-black);
+}
+
+.category-list {
+    width: max-content;
+    min-width: 100%;
+}
+
+.category-link {
+    color: var(--color-semi-white);
+    font-size : 14px;
+}

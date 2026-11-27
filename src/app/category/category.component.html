@@ -1,0 +1,30 @@
+<nav
+    class="category-nav 
+    container-fluid 
+    overflow-x-auto 
+    py-2">
+        <ul
+            class="category-list
+            d-flex
+            align-items-center
+            justify-content-start 
+            justify-content-lg-center 
+            gap-3 list-unstyled 
+            m-0 
+            p-0"
+            >
+                @for (category of categories; track $index) {
+                    <li>
+                        <a
+                         href="#" 
+                         class="category-link 
+                                text-decoration-none 
+                                text-nowrap"
+                        >
+                            {{category}}
+                        </a>
+                    </li>
+                }
+                
+        </ul>
+</nav>

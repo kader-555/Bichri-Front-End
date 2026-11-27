@@ -1,0 +1,43 @@
+<section class="closing-section" aria-labelledby="closing-title">
+  <div class="container-fluid">
+    <div class="row align-items-center g-4">
+      <div class="closing-content col-12 col-lg-5">
+        <h2 id="closing-title" class="closing-title">
+          هل لديك منتج للبيع؟
+          <span class="closing-highlight">انشره الآن</span>
+        </h2>
+
+        <ul class="closing-benefits list-unstyled m-0 p-0">
+          @for (benefit of benefits; track benefit) {
+            <li class="benefits-container">
+              <img
+                class="closing-section-icon"
+                src="/icons/closing_section-icon.png"
+                alt=""
+              />
+              <span>{{ benefit }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="closing-actions d-flex flex-wrap gap-2">
+          <button type="button" class="btn closing-browse">
+            تصفّح المنتجات
+          </button>
+
+          <button type="button" class="btn closing-sell">
+            ابدأ البيع
+          </button>
+        </div>
+      </div>
+
+      <div class="closing-visual col-12 col-lg-7">
+        <img
+          id="closing-illustration"
+          src="/images/closing_illustration.png"
+          alt="إنشاء حساب مجاني"
+        />
+      </div>
+    </div>
+  </div>
+</section>
