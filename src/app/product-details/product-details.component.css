@@ -1,0 +1,45 @@
+:host {
+  display: block;
+}
+
+.product-details {
+  padding: 24px 20px;
+  background-color: var(--color-semi-white);
+}
+
+.product-details-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.product-details-body {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 392px)
+    minmax(0, 1fr)
+    340px;
+
+  align-items: start;
+  gap: 22px;
+}
+
+.product-details-body > * {
+  min-width: 0;
+}
+
+@media (width < 1280px) {
+  .product-details-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 576px) {
+  .product-details {
+    padding: 16px 12px;
+  }
+}

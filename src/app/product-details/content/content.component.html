@@ -1,1 +1,26 @@
-<p>content works!</p>
+<section class = "product-content" dir="rtl">
+    <h1 class="product-title">
+        {{ productContent.title }}
+    </h1>
+    <div class="product-content-body">
+        <user-profile></user-profile>
+        <div class="info-row">
+            @if (productContent.isAvailable) {
+            <span class="availability">
+                متوفر
+            </span>
+            }@else {
+                <span class="availability availability-unavailable">
+                    غير متوفر
+                </span>
+            }
+            <span class="city">
+                {{productContent.city}}
+            </span>
+        </div>
+        
+        <p class="product-description">
+            {{ productContent.description}}
+        </p>
+    </div>
+</section>

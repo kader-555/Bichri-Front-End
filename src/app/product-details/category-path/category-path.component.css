@@ -1,0 +1,31 @@
+:host{
+    display: block;
+}
+.category-path {
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+}
+.category-path-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.category-path-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.category-path-arrow {
+  display: block;
+  width: 12px;
+  color: var(--color-black);
+  height: 12px;
+  flex-shrink: 0;
+}

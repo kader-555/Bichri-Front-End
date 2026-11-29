@@ -1,1 +1,32 @@
-<p>buy works!</p>
+<aside class="buy-card" aria-label="شراء المنتج" dir="rtl">
+    <div class="buy-pricing">
+        <p class="current-price">
+            <bdi class="price-amount" dir="ltr">
+                {{ offer.price.toFixed(2)}}
+            </bdi>
+            <span class="price-currency">
+                {{ offer.currency }}
+            </span>
+        </p>
+        <p class="original-price"><span class="visually-hidden">
+            السعر السابق :
+        </span>
+        <del>
+            <bdi dir="ltr">
+                {{offer.originalPrice.toFixed(2)}}
+            </bdi>
+        </del>
+    
+    </p>
+    </div>
+
+    <div class="buy-actions">
+        <button class="buy-button order-button">
+            طلب المنتج
+        </button>
+        <button class="buy-button contact-button">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+            <span>تواصل مع البائع</span>
+        </button>
+    </div>
+</aside>

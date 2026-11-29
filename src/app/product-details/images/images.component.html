@@ -1,8 +1,24 @@
-<div>
-    <img src="" alt="">
-    <div>
-        <img src="" alt="">
-        <img src="" alt="">
-        <img src="" alt="">
+<div class="product-images">
+    <img 
+        class="main-image"
+        [src]="selectedImage" 
+        alt="Selected Product view">
+    <div class="thumbnails-container">
+       @for(thumbnail of productImages.thumbnails; track thumbnail;let index = $index){
+            <button
+             type="button"
+             class="thumbnail-button"
+             [class.selected]="selectedImage === thumbnail"
+             [attr.aria-pressed]="selectedImage === thumbnail"
+             [attr.aria-label]="'عرض الصورة' + (index+1)"
+             (click)="selectImage(thumbnail)"
+             >
+             <img
+              class="thumbnail-image"
+              [src]="thumbnail" 
+              alt="">
+             </button>
+            
+       }
     </div>
 </div>

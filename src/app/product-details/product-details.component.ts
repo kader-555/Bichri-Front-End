@@ -1,19 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Product } from '../models/product.model';
+import { Component } from '@angular/core';
+import { ImagesComponent } from './images/images.component';
+import { CategoryPathComponent } from './category-path/category-path.component';
+import { ContentComponent } from './content/content.component';
+import { BuyComponent } from './buy/buy.component';
 
 @Component({
   selector: 'app-product-details',
-  imports: [],
+  imports: [
+    ImagesComponent,
+    CategoryPathComponent,
+    ContentComponent,
+    BuyComponent,
+  ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
 })
-export class ProductDetailsComponent implements OnInit{
-  product? : Product;
-  constructor(private route : ActivatedRoute){
-
-  }
-  ngOnInit(): void {
-    
-  }
-}
+export class ProductDetailsComponent {}

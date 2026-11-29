@@ -1,0 +1,22 @@
+<div class="rating">
+    <span class="stars" aria-hidden="true">
+        @for (star of stars; track star){
+            <i 
+                class="bi"
+                [class.bi-star-fill] = "star <= rating"
+                [class.bi-star] = "star > rating"
+            ></i>
+        }
+    </span>
+    <span 
+        class="rating-values"
+        [attr.aria-label]="
+          'التقييم ' + rating +
+          ' من 5، عدد التقييمات ' + reviewCount
+        "
+        >
+        <bdi>
+            ({{reviewCount}})({{rating.toFixed(1)}})
+        </bdi>
+    </span>
+</div>

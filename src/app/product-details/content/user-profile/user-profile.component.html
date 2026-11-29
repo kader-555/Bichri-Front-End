@@ -1,1 +1,15 @@
-<p>user-profile works!</p>
+<div class="seller-profile">
+    
+    <img class="seller-avatar" [src]="seller.avatar" alt="avatar">
+    
+
+    <div class="seller-details">
+        <p class="seller-name">
+            {{seller.name}}
+        </p>
+        <rating
+            [rating]="seller.rating"
+            [reviewCount]="seller.reviewCount"[reviewCount]="seller.reviewCount"
+        ></rating>
+    </div>
+</div>

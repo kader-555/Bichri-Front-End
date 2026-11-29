@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.buy-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 340px;
+  min-height: 326px;
+  padding: 40px 39px 46px;
+
+  border-radius: 8px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+}
+.buy-pricing {
+  margin-bottom: 54px;
+}
+
+.current-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin: 0;
+}
+.price-amount {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 50px;
+}
+
+.price-currency {
+  font-size: 16px;
+  line-height: 20px;
+}
+.original-price {
+  margin: 0;
+  font-size: 20px;
+  line-height: 25px;
+}
+
+.buy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.buy-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+
+  color: var(--color-black);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.order-button {
+  background-color: var(--color-accent1);
+}
+.contact-button {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+.contact-button .bi {
+  font-size: 30px;
+  line-height: 1;
+}
+.bi-whatsapp {
+    color: var(--color-accent1);
+}
+
+.buy-button:focus-visible {
+  outline: 2px solid var(--color-accent2);
+  outline-offset: 3px;
+}
+
+.order-button:hover {
+  background-color: var(--color-black);
+  color: var(--color-accent1);
+}
+
+.contact-button:hover {
+  background-color: var(--color-accent1);
+  color: var(--color-black);
+}
+
+.contact-button:hover .bi-whatsapp {
+  color: var(--color-black);
+}
+
+@media (width < 1280px) {
+  .buy-card {
+    max-width: 100%;
+  }
+}

@@ -1,1 +1,18 @@
-<p>category-path works!</p>
+<nav class="category-path" aria-label="مسار الفئة" dir="rtl">
+    <ol class="category-path-list">
+        <li class="category-path-item">
+            <span>
+                {{ categoryPath.parent}}
+            </span>
+        </li>
+        <li class="category-path-item" aria-current="location">
+            <i
+            class="bi bi-chevron-left category-path-arrow"
+            aria-hidden="true"
+            ></i>
+            <span>
+                {{ categoryPath.current}}
+            </span>
+        </li>
+    </ol>
+</nav>

@@ -1,0 +1,18 @@
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.stars {
+  display: inline-flex;
+  direction: ltr;
+  color: var(--color-accent1);
+  font-size: 19px;
+  line-height: 25px;
+}
+
+.rating-values {
+  font-size: 16px;
+  line-height: 25px;
+}
