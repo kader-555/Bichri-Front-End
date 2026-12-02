@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -7,4 +8,25 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  protected auth = inject(AuthService);
+
+  displayName = computed(() => {
+    const user = this.auth.currentUser();
+    return user?.first_name || user?.username || '';
+  });
+    readonly defaultAvatar = '/images/avatar.png';
+
+  avatarUrl = computed(() => this.auth.currentUser()?.image || this.defaultAvatar);
+
+  onAvatarError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    if (!img.src.endsWith(this.defaultAvatar)) {
+      img.src = this.defaultAvatar;
+    }
+  }
+
+  logout() {
+    this.auth.logout();
+  }
+}

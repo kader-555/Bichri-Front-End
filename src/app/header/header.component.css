@@ -66,6 +66,71 @@
   display: none;
 }
 
+/* Register */
+.register-btn {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-accent2);
+  color: var(--color-white);
+  border: none;
+  font-weight: 700;
+}
+
+.register-btn:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.register-icon {
+  display: none;
+}
+
+.user-greeting{
+  font-weight: 300;
+  padding: 0;
+  margin: 0;
+  color: var(--color-black);
+}
+/* Logged-in user */
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 42px;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-weight: 700;
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.user-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-btn {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: none;
+}
+
+.logout-btn:hover {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
 /* Mobile */
 @media (max-width: 576px) {
   .site-header > .container-fluid {
@@ -82,11 +147,31 @@
     flex-basis: 100%;
   }
 
-  .site-header .login-btn {
+    .header-auth {
     margin-inline-start: auto;
+  }
+
+  .site-header .login-btn,
+  .site-header .register-btn {
     padding-inline: 0;
   }
 
+  .register-text {
+    display: none;
+  }
+
+  .register-icon {
+    display: block;
+    font-size: 24px;
+    color: var(--color-black);
+  }
+
+  .register-btn,
+  .register-btn:hover,
+  .register-btn:active {
+    background-color: transparent;
+    box-shadow: none;
+  }
   .login-icon {
     display: block;
     width: 24px;
