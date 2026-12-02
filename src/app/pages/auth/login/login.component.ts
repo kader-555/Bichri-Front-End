@@ -1,23 +1,23 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
+import { AuthModalService } from '../../../services/auth-modal.service';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrl: '../auth.css',
 })
 export class LoginComponent {
   private fb = inject(NonNullableFormBuilder);
   private auth = inject(AuthService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+  protected modal = inject(AuthModalService);
 
   submitting = signal(false);
   generalError = signal<string | null>(null);
+  showPassword = signal(false);
 
   form = this.fb.group({
     username: ['', Validators.required],
@@ -33,10 +33,7 @@ export class LoginComponent {
     this.generalError.set(null);
 
     this.auth.login(this.form.getRawValue()).subscribe({
-      next: () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
-        this.router.navigateByUrl(returnUrl);
-      },
+      next: () => this.modal.finish(),
       error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
         this.generalError.set(this.messageFor(err));

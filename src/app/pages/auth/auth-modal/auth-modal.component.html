@@ -1,0 +1,20 @@
+@if (modal.mode(); as mode) {
+  <div class="auth-backdrop" (click)="onBackdropClick($event)">
+    <div class="auth-dialog" dir="rtl" role="dialog" aria-modal="true">
+      <button type="button" class="btn-close btn-close-white auth-close" aria-label="إغلاق"
+              (click)="modal.close()"></button>
+
+      <div class="auth-form-side">
+        @if (mode === 'login') {
+          <app-login />
+        } @else {
+          <app-register />
+        }
+      </div>
+
+      <div class="auth-illustration">
+        <img src="/images/auth-illustration.png" alt="" />
+      </div>
+    </div>
+  </div>
+}

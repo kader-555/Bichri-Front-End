@@ -73,7 +73,7 @@ export class AuthService {
   logout(): void {
     this.clearTokens();
     this.currentUser.set(null);
-    this.router.navigateByUrl('/login');
+    this.router.navigateByUrl('/');
   }
 
   getAccessToken(): string | null {

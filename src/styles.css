@@ -75,3 +75,8 @@ select,
 textarea {
   font-family: inherit;
 }
+
+/* Auth popup open: lock page scroll */
+body.auth-modal-open {
+  overflow: hidden;
+}

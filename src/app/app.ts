@@ -2,11 +2,12 @@ import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './footer/footer.component';
 import { HeaderComponent } from './header/header.component';
+import { AuthModalComponent } from './pages/auth/auth-modal/auth-modal.component';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet,FooterComponent,HeaderComponent],
+  imports: [RouterOutlet, FooterComponent, HeaderComponent, AuthModalComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

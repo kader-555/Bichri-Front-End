@@ -1,95 +1,127 @@
-.auth-page {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  background-color: var(--color-semi-white);
-}
-
-.auth-card {
+/* Shared by the login and register forms (shown inside the auth popup). */
+:host {
+  display: block;
   width: 100%;
-  max-width: 520px;
-  background: var(--color-white);
-  border-radius: 1rem;
-  padding: 2rem;
-  box-shadow: 0 4px 24px rgba(16, 26, 44, 0.08);
+  max-width: 320px;
+  margin-inline: auto;
 }
 
-.auth-layout {
-  width: 100%;
-  max-width: 1100px;
+.auth-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+  color: var(--color-black);
+  margin: 0 0 2.25rem;
+}
+
+.auth-alert {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.auth-field {
+  margin-bottom: 1rem;
+}
+
+/* Two fields side by side (first/last name, phone/WhatsApp) */
+.auth-row {
   display: flex;
-  align-items: stretch;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow: 0 4px 24px rgba(16, 26, 44, 0.08);
-  background: var(--color-white);
+  gap: 0.75rem;
 }
 
-.auth-layout .auth-card {
-  flex: 0 0 520px;
-  max-width: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.auth-illustration {
+.auth-row > .auth-field {
   flex: 1;
   min-width: 0;
 }
 
-.auth-illustration img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.auth-input {
+  height: 44px;
+  border: 1px solid var(--color-grey);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  padding-inline: 0.9rem;
 }
 
-@media (max-width: 991.98px) {
-  .auth-layout {
-    max-width: 520px;
-  }
-
-  .auth-layout .auth-card {
-    flex: 1;
-  }
-
-  .auth-illustration {
-    display: none;
-  }
-}
-.auth-title {
-  font-family: 'Thmanyah Serif Display', serif;
-  font-weight: 700;
-  font-size: 2rem;
-  margin-bottom: 0.25rem;
+.auth-input::placeholder {
+  color: #8a8f98;
 }
 
-.auth-subtitle {
-  color: var(--color-accent3);
-  margin-bottom: 1.5rem;
+.auth-input:focus {
+  border-color: var(--color-accent2);
+  box-shadow: 0 0 0 0.2rem rgba(85, 116, 255, 0.15);
+}
+
+/* No Bootstrap warning icon inside the field: the message below is enough */
+.auth-input.is-invalid {
+  background-image: none;
+  border-color: var(--color-red);
+  padding-inline-end: 0.9rem;
+}
+
+.invalid-feedback {
+  font-size: 0.8rem;
+  color: var(--color-red);
+}
+
+/* Password with eye toggle */
+.password-field {
+  position: relative;
+}
+
+.password-field .auth-input,
+.password-field .auth-input.is-invalid {
+  padding-inline-end: 2.75rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.75rem;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.15rem;
+  color: #6c757d;
+}
+
+.password-toggle:hover {
+  color: var(--color-black);
 }
 
 .auth-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.45rem;
+  border: none;
+  border-radius: 0.4rem;
   background-color: var(--color-accent1);
   color: var(--color-black);
-  font-weight: 700;
-  padding: 0.65rem;
+  font-weight: 500;
 }
 
 .auth-submit:hover:not(:disabled) {
-  background-color: var(--color-accent3);
-  color: var(--color-white);
+  background-color: #1ee89b;
+  color: var(--color-black);
 }
 
 .auth-switch {
   text-align: center;
-  margin-top: 1.25rem;
-  margin-bottom: 0;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+  color: #6c757d;
 }
 
-.auth-switch a {
+.auth-switch-link {
+  background: none;
+  border: none;
+  padding: 0;
   color: var(--color-accent2);
   font-weight: 700;
+}
+
+.auth-switch-link:hover {
+  text-decoration: underline;
 }

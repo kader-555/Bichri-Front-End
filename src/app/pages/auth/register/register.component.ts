@@ -4,8 +4,8 @@ import {
   ValidationErrors, Validators,
 } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http'
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../../services/auth.service'; 
+import { AuthService } from '../../../services/auth.service';
+import { AuthModalService } from '../../../services/auth-modal.service'; 
 
 // Group-level validator : checks two fields against each other
 function passwordsMatch(group : AbstractControl): ValidationErrors | null {
@@ -15,18 +15,18 @@ function passwordsMatch(group : AbstractControl): ValidationErrors | null {
 }
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './register.component.html',
   styleUrl: '../auth.css',
 })
 export class RegisterComponent {
   private fb = inject(NonNullableFormBuilder)
   private auth = inject(AuthService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+  protected modal = inject(AuthModalService);
 
   submitting = signal(false);
   generalError = signal<string | null>(null);
+  showPassword = signal(false);
 
   form = this.fb.group(
     {
@@ -53,10 +53,7 @@ export class RegisterComponent {
     const { confirmPassword, ...data} = this.form.getRawValue();
 
     this.auth.register(data).subscribe({
-      next: () => {
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/';
-        this.router.navigateByUrl(returnUrl);
-      },
+      next: () => this.modal.finish(),
       error: (err: HttpErrorResponse) => {  
         this.submitting.set(false);
         this.applyServerErrors(err);
