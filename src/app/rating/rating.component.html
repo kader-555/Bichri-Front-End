@@ -1,11 +1,7 @@
 <div class="rating">
     <span class="stars" aria-hidden="true">
         @for (star of stars; track star){
-            <i 
-                class="bi"
-                [class.bi-star-fill] = "star <= rating"
-                [class.bi-star] = "star > rating"
-            ></i>
+            <i [class]="'bi ' + starIcon(star)"></i>
         }
     </span>
     <span 
@@ -15,7 +11,7 @@
           ' من 5، عدد التقييمات ' + reviewCount
         "
         >
-        <bdi>
+        <bdi dir="ltr">
             ({{reviewCount}})({{rating.toFixed(1)}})
         </bdi>
     </span>

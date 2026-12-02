@@ -14,7 +14,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 202 / 228;
-  object-fit:fill;
+  object-fit: cover;
   background-color: var(--color-white);
   border-radius: 8px;
 }
@@ -43,7 +43,7 @@
 }
 
 .price-amount {
-  color: var(--color-accent1);
+  color: var(--color-black);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
@@ -57,12 +57,16 @@
     font-family: 'Thmanyah Serif Display';
 }
 .product-card {
+  padding: 12px;
   position: relative;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
 }
-
+.product-card like {
+  position: relative;
+  z-index: 2;
+}
 .product-card-link {
   display: block;
   color: inherit;

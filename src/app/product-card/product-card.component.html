@@ -1,8 +1,9 @@
 <article class="product-card">
-    <img 
-    [src]= "product.imgSrc" 
-    alt="" 
+    <img
     class="product-card-image"
+    [src]="product.imgSrc || placeholderImage"
+    (error)="onImageError($event)"
+    alt=""
     />
     
         <div class="product-card-footer d-flex align-items-center justify-content-between gap-2">

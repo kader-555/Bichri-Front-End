@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { RatingComponent } from '../../../rating/rating.component';
+import { User } from '../../../models';
 interface SellerProfileExample {
   name : string;
   rating : number; 
@@ -13,11 +14,29 @@ interface SellerProfileExample {
   styleUrl: './user-profile.component.css',
 })
 export class UserProfileComponent {
-  seller : SellerProfileExample = {
-    name : 'أحمد دداه',
-    rating: 3.0,
-    reviewCount : 2058,
-    avatar : "/images/avatar.png"
+  @Input({ required : true }) seller!: User;
+  get sellerName(): string {
+    const fullName = 
+      `${this.seller.first_name} ${this.seller.last_name}`.trim();
+
+    return fullName || this.seller.username;
   }
-  
+
+  get reviewCount(): number {
+    return this.seller.ratings_received.length;
+  }
+
+  get averageRating() : number {
+    const ratings = this.seller.ratings_received;
+    if (ratings.length === 0){
+      return 0;
+    }
+
+    const total = ratings.reduce(
+      (sum,rating) => sum + rating.score,
+      0,
+    );
+    
+    return total / ratings.length;
+  }
 }

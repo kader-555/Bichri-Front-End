@@ -10,6 +10,14 @@ import type { ProductCard } from '../models';
   styleUrl: './product-card.component.css',
 })
 export class ProductCardComponent {
+  readonly placeholderImage = '/images/image_placeholder.png';
+  onImageError(event : Event) : void {
+    const image = event.target as HTMLImageElement;
+
+    if (image.getAttribute('src') !== this.placeholderImage){
+      image.src = this.placeholderImage;
+    }
+  }
   @Input('product') product: ProductCard = {
     id: 1,
     title: 'سترة بيضاء',

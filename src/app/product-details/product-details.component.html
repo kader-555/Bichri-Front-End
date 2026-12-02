@@ -1,11 +1,29 @@
 <section class="product-details">
-  <div class="product-details-inner">
-    <category-path></category-path>
+  @if (loading()){
+    <p role="status">جارٍ تحميل المنتج...</p>
+  } @else if (errorMessage()){
+    <p role="alert">{{ errorMessage() }}</p>
+  }@else if(product() ; as currentProduct){
+    <div class="product-details-inner">
+    <category-path
+      [category]="currentProduct.category"
+      [categories]="categories()"
+    ></category-path>
 
     <div class="product-details-body">
-      <app-images></app-images>
-      <app-content></app-content>
-      <app-buy></app-buy>
+      <app-images
+          [images]="currentProduct.images"
+          [productTitle]="currentProduct.title"
+      ></app-images>
+      <app-content
+        [product]="currentProduct"
+      ></app-content>
+      <app-buy
+        [price] = "currentProduct.price"
+        [isAvailable] = "currentProduct.is_available"
+      ></app-buy>
     </div>
   </div>
+  }
+  
 </section>

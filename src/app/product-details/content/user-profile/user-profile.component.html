@@ -1,15 +1,25 @@
 <div class="seller-profile">
+    @if (seller.image; as image) {
+        <img class="seller-avatar" [src]="image" alt="" />
+    }
+    @else {
+        <img class="seller-avatar" src="/images/avatar.png" alt="avatar">
+    }
     
-    <img class="seller-avatar" [src]="seller.avatar" alt="avatar">
     
 
     <div class="seller-details">
         <p class="seller-name">
-            {{seller.name}}
+            {{sellerName}}
         </p>
-        <rating
-            [rating]="seller.rating"
-            [reviewCount]="seller.reviewCount"[reviewCount]="seller.reviewCount"
+        @if (reviewCount > 0 ) {
+            <rating
+            [rating]="averageRating"
+            [reviewCount]="reviewCount"
         ></rating>
+        } @else {
+            <p>لا توجد تقييمات بعد</p>
+        }
+        
     </div>
 </div>

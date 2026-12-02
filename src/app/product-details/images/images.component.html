@@ -1,24 +1,38 @@
+@if (selectedImage; as currentImage) {
 <div class="product-images">
-    <img 
-        class="main-image"
-        [src]="selectedImage" 
-        alt="Selected Product view">
+    <img
+  class="main-image"
+  [src]="currentImage.image || placeholderImage"
+  [alt]="productTitle"
+  (error)="onImageError($event)"
+/>
     <div class="thumbnails-container">
-       @for(thumbnail of productImages.thumbnails; track thumbnail;let index = $index){
+       @for(image of orderedImages; track image.id;let index = $index){
             <button
              type="button"
              class="thumbnail-button"
-             [class.selected]="selectedImage === thumbnail"
-             [attr.aria-pressed]="selectedImage === thumbnail"
+             [class.selected]="currentImage.id === image.id"
+             [attr.aria-pressed]="currentImage.id === image.id"
              [attr.aria-label]="'عرض الصورة' + (index+1)"
-             (click)="selectImage(thumbnail)"
+             (click)="selectImage(image)"
              >
              <img
-              class="thumbnail-image"
-              [src]="thumbnail" 
-              alt="">
+                class="thumbnail-image"
+                [src]="image.image || placeholderImage"
+                (error)="onImageError($event)"
+                alt=""
+                />
              </button>
             
        }
     </div>
 </div>
+} @else {
+  <div class="product-images">
+    <img
+      class="main-image"
+      [src]="placeholderImage"
+      alt="لا توجد صورة لهذا المنتج"
+    />
+  </div>
+}

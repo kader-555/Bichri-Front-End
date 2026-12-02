@@ -1,9 +1,5 @@
 import { Component, Input } from '@angular/core';
-interface BuyExample {
-  price : number; 
-  originalPrice : number;
-  currency : string;
-}
+
 @Component({
   selector: 'app-buy',
   imports: [],
@@ -11,9 +7,6 @@ interface BuyExample {
   styleUrl: './buy.component.css',
 })
 export class BuyComponent {
-  @Input('offer') offer : BuyExample = {
-    price : 600,
-    originalPrice : 1200,
-    currency : 'أوقية جديدة'
-  }
-}
+  @Input({ required : true }) price!: string;
+  @Input() isAvailable = true;
+} 

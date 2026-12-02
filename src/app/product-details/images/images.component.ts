@@ -1,10 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { ProductService } from '../../services/product.service';
-import { ProductImage } from '../../models';
-interface GalleryImages {
-  main : string , 
-  thumbnails : string[]
-}
+import { Component, Input, OnChanges } from '@angular/core';
+import type { SimpleChanges } from '@angular/core';
+import type { ProductImage } from '../../models';
+
 @Component({
   selector: 'app-images',
   imports: [],
@@ -12,12 +9,33 @@ interface GalleryImages {
   styleUrl: './images.component.css',
 })
 export class ImagesComponent {
-  @Input('productImages') productImages : GalleryImages = {
-    main : "/images/product-images/main.png",
-    thumbnails : ["/images/product-images/main.png",'/images/product-images/thumbnail-1.png','/images/product-images/thumbnail-2.png','/images/product-images/thumbnail-3.png']
+  @Input({ required : true }) images : ProductImage[] = [];
+  @Input() productTitle = '';
+
+  readonly placeholderImage = '/images/image_placeholder.png';
+
+  onImageError(event: Event): void {
+    const image = event.target as HTMLImageElement;
+
+    if (image.getAttribute('src') !== this.placeholderImage) {
+      image.src = this.placeholderImage;
+    }
   }
-  @Input('selectedImage') selectedImage : string = this.productImages.main;
-  selectImage(image : string): void {
+  orderedImages : ProductImage[] = [];
+  selectedImage : ProductImage | null = null;
+
+  ngOnChanges(changes : SimpleChanges): void {
+    if (changes['images']) {
+      this.orderedImages = [...this.images].sort(
+        (first,second) => 
+          first.position - second.position || first.id - second.id,
+      );
+
+      this.selectedImage = this.orderedImages[0] ?? null;
+    }
+  }
+
+  selectImage(image : ProductImage) : void {
     this.selectedImage = image;
   }
 }

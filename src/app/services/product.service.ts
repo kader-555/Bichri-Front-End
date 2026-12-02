@@ -1,5 +1,5 @@
-import { inject, Injectable } from '@angular/core';
-import { Product } from '../models';
+import { Injectable } from '@angular/core';
+import { Category , Product } from '../models';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -15,7 +15,10 @@ export class ProductService  {
   }
 
   getProduct(id : number) : Observable<Product>{
-    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+    return this.http.get<Product>(`${this.apiUrl}/${id}/`);
+  }
+  getCategories(): Observable<Category[]>{
+    return this.http.get<Category[]>(`${this.apiUrl}/categories/`)
   }
 
 }
