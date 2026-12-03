@@ -52,3 +52,9 @@ export interface ProductFilters {
   /** Items per page (backend max 100). */
   page_size?: number;
 }
+
+/** Response of POST / DELETE /products/<id>/like/. */
+export interface LikeState {
+  is_liked: boolean;
+  likes_count: number;
+}

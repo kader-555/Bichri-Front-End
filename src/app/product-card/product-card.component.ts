@@ -18,11 +18,5 @@ export class ProductCardComponent {
       image.src = this.placeholderImage;
     }
   }
-  @Input('product') product: ProductCard = {
-    id: 1,
-    title: 'سترة بيضاء',
-    price: 4224,
-    imgSrc: '/images/products/prorduct_01.png',
-    nbLikes: 10,
-  };
+   @Input({ required: true }) product!: ProductCard;
 }

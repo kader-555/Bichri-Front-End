@@ -10,6 +10,7 @@ import {
   Paginated,
   ProductPayload,
   ProductFilters,
+  LikeState
 } from '../models';
 
 @Injectable({
@@ -63,6 +64,14 @@ export class ProductService  {
 
   deleteImage(imageId : number) : Observable<void>{
     return this.http.delete<void>(`${this.baseUrl}/images/${imageId}/`)
+  }
+
+  likeProduct(id: number): Observable<LikeState> {
+    return this.http.post<LikeState>(`${this.baseUrl}/${id}/like/`, {});
+  }
+
+  unlikeProduct(id: number): Observable<LikeState> {
+    return this.http.delete<LikeState>(`${this.baseUrl}/${id}/like/`);
   }
   // --------- Helpers --------- 
   private toParams(filters : ProductFilters) : HttpParams{

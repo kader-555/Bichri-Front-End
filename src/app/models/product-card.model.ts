@@ -4,4 +4,5 @@ export interface ProductCard {
   price: number;
   imgSrc: string;
   nbLikes: number;
+  isLiked: boolean;
 }

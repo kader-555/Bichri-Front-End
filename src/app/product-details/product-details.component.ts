@@ -3,11 +3,13 @@ import {
   DestroyRef,
   OnInit,
   inject,
+  computed,
   signal
   } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 import { catchError,finalize,of,switchMap } from 'rxjs';
 import { ImagesComponent } from './images/images.component';
 import { CategoryPathComponent } from './category-path/category-path.component';
@@ -33,6 +35,19 @@ export class ProductDetailsComponent implements OnInit{
   readonly categories = signal<Category[]>([]);
   readonly loading = signal(true);
   readonly errorMessage = signal('');
+
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  /** The logged-in user is the seller of this product. */
+  readonly isOwner = computed(() => {
+    const product = this.product();
+    const user = this.auth.currentUser();
+    return !!product && !!user && product.seller.id === user.id;
+  });
+
+  readonly ownerBusy = signal(false);
+  readonly ownerError = signal('');
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -78,5 +93,45 @@ export class ProductDetailsComponent implements OnInit{
           takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((product) => this.product.set(product));
+  }
+    onToggleAvailability(): void {
+    const product = this.product();
+    if (!product) return;
+
+    this.ownerBusy.set(true);
+    this.ownerError.set('');
+
+    this.productService
+      .updateProduct(product.id, { is_available: !product.is_available })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (updated) => {
+          this.product.set(updated);
+          this.ownerBusy.set(false);
+        },
+        error: () => {
+          this.ownerError.set('تعذّر تحديث الإعلان');
+          this.ownerBusy.set(false);
+        },
+      });
+  }
+
+  onDelete(): void {
+    const product = this.product();
+    if (!product) return;
+
+    this.ownerBusy.set(true);
+    this.ownerError.set('');
+
+    this.productService
+      .deleteProduct(product.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => this.router.navigate(['/my-products']),
+        error: () => {
+          this.ownerError.set('تعذّر حذف الإعلان');
+          this.ownerBusy.set(false);
+        },
+      });
   }
 }

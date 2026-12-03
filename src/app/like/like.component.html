@@ -2,20 +2,18 @@
   <button
     type="button"
     class="like-button"
-    [class.is-liked]="isLiked"
-    [attr.aria-pressed]="isLiked"
+    [class.is-liked]="liked()"
+    [attr.aria-pressed]="liked()"
     aria-label="أعجبني"
     (click)="onLike()"
   >
     <i
       class="bi"
-      [ngClass]="{
-        'bi-heart': !isLiked,
-        'bi-heart-fill': isLiked
-      }"
+      [class.bi-heart]="!liked()"
+      [class.bi-heart-fill]="liked()"
       aria-hidden="true"
     ></i>
   </button>
 
-  <span class="like-text">{{ nbLikes }}</span>
+  <span class="like-text">{{ count() }}</span>
 </div>

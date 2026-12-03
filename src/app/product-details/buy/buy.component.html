@@ -1,4 +1,4 @@
-<aside class="buy-card" aria-label="شراء المنتج" dir="rtl">
+<aside class="buy-card" [attr.aria-label]="isOwner ? 'إدارة الإعلان' : 'شراء المنتج'" dir="rtl">
     <div class="buy-pricing">
         <p class="current-price">
             <bdi class="price-amount" dir="ltr">
@@ -8,19 +8,72 @@
                 أوقية جديدة
             </span>
         </p>
+        @if (!isAvailable) {
+            <span class="sold-badge">تم بيعه</span>
+        }
     </div>
 
-    <div class="buy-actions">
-        <button
-         type="button"
-         class="buy-button order-button"
-         [disabled] = "!isAvailable"
-         >
-            طلب المنتج
-        </button>
-        <button class="buy-button contact-button">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
-            <span>تواصل مع البائع</span>
-        </button>
-    </div>
+    @if (isOwner) {
+        <!-- ===== Seller view ===== -->
+        <p class="owner-note">
+            <i class="bi bi-person-check" aria-hidden="true"></i>
+            هذا إعلانك
+        </p>
+
+        <div class="buy-actions">
+            <a class="buy-button order-button" [routerLink]="['/product', productId, 'edit']">
+                <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                <span>تعديل الإعلان</span>
+            </a>
+
+            <button type="button" class="buy-button secondary-button"
+                    [disabled]="busy" (click)="toggleAvailability.emit()">
+                @if (isAvailable) {
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>تحديد كمُباع</span>
+                } @else {
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    <span>إعادة العرض</span>
+                }
+            </button>
+
+            @if (confirmingDelete()) {
+                <p class="confirm-text">حذف الإعلان نهائيًا؟</p>
+                <div class="confirm-row">
+                    <button type="button" class="buy-button danger-button"
+                            [disabled]="busy" (click)="deleteProduct.emit()">
+                        نعم، احذف
+                    </button>
+                    <button type="button" class="buy-button secondary-button"
+                            (click)="confirmingDelete.set(false)">
+                        إلغاء
+                    </button>
+                </div>
+            } @else {
+                <button type="button" class="delete-link" (click)="confirmingDelete.set(true)">
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                    حذف الإعلان
+                </button>
+            }
+
+            @if (error) {
+                <p class="owner-error" role="alert">{{ error }}</p>
+            }
+        </div>
+    } @else {
+        <!-- ===== Buyer view (unchanged) ===== -->
+        <div class="buy-actions">
+            <button
+             type="button"
+             class="buy-button order-button"
+             [disabled] = "!isAvailable"
+             >
+                طلب المنتج
+            </button>
+            <button type="button" class="buy-button contact-button">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span>تواصل مع البائع</span>
+            </button>
+        </div>
+    }
 </aside>

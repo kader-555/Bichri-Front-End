@@ -1,6 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ProductService } from '../services/product.service';
+import { AuthService } from '../services/auth.service';
 import type { ProductCard } from '../models';
 
 @Component({
@@ -9,12 +10,24 @@ import type { ProductCard } from '../models';
   templateUrl: './product-list.component.html',
   styleUrl: './product-list.component.css',
 })
-export class ProductListComponent implements OnInit {
+export class ProductListComponent {
+  private productService = inject(ProductService);
+  private auth = inject(AuthService);
+
   readonly products = signal<ProductCard[]>([]);
 
-  constructor(private readonly productService: ProductService) {}
+  /** Changes only on login / logout, not when other user fields change. */
+  private userId = computed(() => this.auth.currentUser()?.id ?? null);
 
-  ngOnInit(): void {
+  constructor() {
+    // Load now, and again on login / logout: is_liked depends on who is asking.
+    effect(() => {
+      this.userId();
+      untracked(() => this.load());
+    });
+  }
+
+  private load(): void {
     this.productService.getProducts().subscribe({
       next: (page) => {
         this.products.set(
@@ -24,6 +37,7 @@ export class ProductListComponent implements OnInit {
             price: Number(product.price),
             imgSrc: product.images[0]?.image ?? '',
             nbLikes: product.likes_count,
+            isLiked: product.is_liked,
           })),
         );
       },

@@ -21,7 +21,10 @@
             </p>
         </div>
 
-        <like class="flex-shrink-0" [nbLikes]="product.nbLikes"></like>
+        <like class="flex-shrink-0"
+            [productId]="product.id"
+            [nbLikes]="product.nbLikes"
+            [isLiked]="product.isLiked"></like>
     </div>
   
     

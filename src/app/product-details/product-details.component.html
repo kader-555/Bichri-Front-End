@@ -18,9 +18,15 @@
       <app-content
         [product]="currentProduct"
       ></app-content>
-      <app-buy
-        [price] = "currentProduct.price"
-        [isAvailable] = "currentProduct.is_available"
+            <app-buy
+        [price]="currentProduct.price"
+        [isAvailable]="currentProduct.is_available"
+        [isOwner]="isOwner()"
+        [productId]="currentProduct.id"
+        [busy]="ownerBusy()"
+        [error]="ownerError()"
+        (toggleAvailability)="onToggleAvailability()"
+        (deleteProduct)="onDelete()"
       ></app-buy>
     </div>
   </div>
