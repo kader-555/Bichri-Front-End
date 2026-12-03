@@ -1,0 +1,56 @@
+<div class="filter-bar" dir="rtl">
+  @if (filters().search; as term) {
+    <span class="search-chip">
+      «{{ term }}»
+      <button type="button" (click)="onClearSearch()" aria-label="إزالة البحث">
+        <i class="bi bi-x" aria-hidden="true"></i>
+      </button>
+    </span>
+  }
+
+  <select #category class="form-select" aria-label="الفئة"
+          (change)="onCategory(category.value)">
+    <option value="" [selected]="!filters().category">كل الفئات</option>
+    @for (c of categories(); track c.id) {
+      <option [value]="c.id" [selected]="c.id === filters().category">{{ c.name }}</option>
+    }
+  </select>
+
+  <select #city class="form-select" aria-label="المدينة"
+          (change)="onCity(city.value)">
+    <option value="" [selected]="!filters().city">كل المدن</option>
+    @for (c of cities(); track c.id) {
+      <option [value]="c.id" [selected]="c.id === filters().city">{{ c.name }}</option>
+    }
+  </select>
+
+  <div class="price-range">
+    <input #minPrice type="number" min="0" inputmode="numeric" class="form-control"
+           placeholder="أدنى سعر" aria-label="أدنى سعر"
+           [value]="filters().min_price ?? ''" (change)="onMinPrice(minPrice.value)" />
+    <span aria-hidden="true">–</span>
+    <input #maxPrice type="number" min="0" inputmode="numeric" class="form-control"
+           placeholder="أعلى سعر" aria-label="أعلى سعر"
+           [value]="filters().max_price ?? ''" (change)="onMaxPrice(maxPrice.value)" />
+  </div>
+
+  <label class="available-check">
+    <input #available type="checkbox" class="form-check-input"
+           [checked]="!!filters().is_available" (change)="onAvailable(available.checked)" />
+    <span>المتاح فقط</span>
+  </label>
+
+  <select #sort class="form-select sort-select" aria-label="الترتيب"
+          (change)="onOrdering(sort.value)">
+    @for (s of sortOptions; track s.value) {
+      <option [value]="s.value" [selected]="s.value === (filters().ordering ?? '')">{{ s.label }}</option>
+    }
+  </select>
+
+  @if (hasFilters()) {
+    <button type="button" class="clear-btn" (click)="cleared.emit()">
+      <i class="bi bi-x-circle" aria-hidden="true"></i>
+      مسح الكل
+    </button>
+  }
+</div>

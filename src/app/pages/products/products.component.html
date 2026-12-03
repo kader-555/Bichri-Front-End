@@ -1,0 +1,58 @@
+<section class="products-page" dir="rtl">
+  <div class="products-head">
+    <h1 class="products-title">
+      @if (filters().search; as term) {
+        نتائج البحث عن «{{ term }}»
+      } @else {
+        كل المنتجات
+      }
+    </h1>
+    @if (!loading() && !errorMessage()) {
+      <p class="products-count">{{ count() }} منتج</p>
+    }
+  </div>
+
+  <app-filter-bar
+    [filters]="filters()"
+    [categories]="categories()"
+    [cities]="cities()"
+    (changed)="updateFilters($event)"
+    (cleared)="clearFilters()"
+  />
+
+  @if (loading()) {
+    <p class="products-state" role="status">جارٍ تحميل المنتجات...</p>
+  } @else if (errorMessage()) {
+    <p class="products-state" role="alert">{{ errorMessage() }}</p>
+  } @else if (products().length === 0) {
+    <div class="products-empty">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <p>لا توجد منتجات مطابقة</p>
+      <button type="button" class="btn btn-light" (click)="clearFilters()">مسح الفلاتر</button>
+    </div>
+  } @else {
+    <div class="row g-3">
+      @for (product of products(); track product.id) {
+        <div class="col-6 col-md-4 col-lg-2">
+          <product-card [product]="product" />
+        </div>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="products-pager" aria-label="الصفحات">
+        <button type="button" class="btn btn-light" [disabled]="page() === 1"
+                (click)="goToPage(page() - 1)">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          السابق
+        </button>
+        <span>صفحة {{ page() }} من {{ totalPages() }}</span>
+        <button type="button" class="btn btn-light" [disabled]="page() === totalPages()"
+                (click)="goToPage(page() + 1)">
+          التالي
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+      </nav>
+    }
+  }
+</section>

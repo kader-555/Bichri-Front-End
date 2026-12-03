@@ -5,14 +5,18 @@
       <img src="/icons/logo_default.png" alt="بيشري - الرئيسية" class="header-logo" />
     </a>
     <!-- Search -->
-    <form role="search" class="header-search d-flex flex-grow-1 gap-2">
+        <form role="search" class="header-search d-flex flex-grow-1 gap-2"
+          (submit)="onSearch($event, searchInput.value)">
       <label for="header-search" class="visually-hidden"> البحث عن المنتجات </label>
       <input
+        #searchInput
         id="header-search"
         type="search"
-        name="q"
+        name="search"
         class="form-control"
         placeholder="ابحث عن أي شيء..."
+        enterkeyhint="search"
+        [value]="currentSearch()"
       />
       <button type="submit" class="btn btn-light search-btn">
         ابحث

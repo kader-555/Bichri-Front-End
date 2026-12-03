@@ -40,6 +40,10 @@ html {
 body {
   background-color: var(--color-white);
 }
+/* Confirm popup open: lock page scroll */
+body.confirm-open {
+  overflow: hidden;
+}
 :root {
   /* Declaring Colors */
   --color-accent1: #25ffab;

@@ -4,7 +4,9 @@
     class="like-button"
     [class.is-liked]="liked()"
     [attr.aria-pressed]="liked()"
-    aria-label="أعجبني"
+    [attr.aria-label]="isOwn() ? 'إعجابات منتجك' : 'أعجبني'"
+    [title]="isOwn() ? 'لا يمكنك الإعجاب بمنتجك' : ''"
+    [disabled]="isOwn()"
     (click)="onLike()"
   >
     <i

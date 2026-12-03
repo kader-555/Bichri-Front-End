@@ -5,6 +5,7 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { PublishComponent } from './pages/publish/publish.component';
 import { authGuard } from './guards/auth.guard';
 import { MyProductsComponent } from './pages/my-products/my-products.component';
+import { ProductsComponent } from './pages/products/products.component';
 
 export const routes: Routes = [
     { path : "", component : HomeComponent, title : "Bichri" },
@@ -12,6 +13,7 @@ export const routes: Routes = [
     { path: 'publish', component: PublishComponent, canActivate: [authGuard], title: 'نشر إعلان | Bichri' },
     { path: 'my-products', component: MyProductsComponent, canActivate: [authGuard], title: 'إعلاناتي | Bichri' },
     { path: 'product/:id/edit', component: PublishComponent, canActivate: [authGuard], title: 'تعديل الإعلان | Bichri' },
-    
+    { path: 'products', component: ProductsComponent, title: 'المنتجات | Bichri' },
+
     {path : "**", component : NotFoundComponent},
 ];

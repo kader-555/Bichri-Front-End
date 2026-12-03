@@ -1,4 +1,4 @@
-import { Component, inject, input, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { AuthService } from '../services/auth.service';
 import { AuthModalService } from '../services/auth-modal.service';
@@ -14,11 +14,12 @@ export class LikeComponent {
   private auth = inject(AuthService);
   private modal = inject(AuthModalService);
 
-  // productId = input.required<number>();
-  nbLikes = input(0);
-  isLiked = input(false);
   product = input.required<ProductCard>();
-  /** Start from the inputs, then change locally when clicked. */
+
+  /** Sellers can't like their own products: the heart only shows the count. */
+  isOwn = computed(() => this.auth.currentUser()?.id === this.product().sellerId);
+
+  /** Start from the product, then change locally when clicked. */
   liked = linkedSignal({ source: this.product, computation: (p) => p.isLiked });
   count = linkedSignal({ source: this.product, computation: (p) => p.nbLikes });
   private busy = signal(false);
@@ -28,7 +29,7 @@ export class LikeComponent {
       this.modal.open('login');
       return;
     }
-    if (this.busy()) return; // ignore double clicks while the request runs
+    if (this.isOwn() || this.busy()) return; // own product, or a request is running
 
     const wasLiked = this.liked();
 

@@ -7,3 +7,4 @@ export type { Rating } from './rating.model';
 export type { User } from './user.model';
 export type { Paginated } from './paginated.model';
 export type { LoginRequest, RegisterRequest, TokenPair, Me } from './auth.model';
+export { toProductCard } from './product-card.model';

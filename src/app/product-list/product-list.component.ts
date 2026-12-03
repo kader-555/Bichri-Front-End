@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { ProductCardComponent } from '../product-card/product-card.component';
 import { ProductService } from '../services/product.service';
 import { AuthService } from '../services/auth.service';
-import type { ProductCard } from '../models';
+import { toProductCard , type ProductCard } from '../models';
 
 @Component({
   selector: 'product-list',
@@ -29,18 +29,7 @@ export class ProductListComponent {
 
   private load(): void {
     this.productService.getProducts().subscribe({
-      next: (page) => {
-        this.products.set(
-          page.results.map((product) => ({
-            id: product.id,
-            title: product.title,
-            price: Number(product.price),
-            imgSrc: product.images[0]?.image ?? '',
-            nbLikes: product.likes_count,
-            isLiked: product.is_liked,
-          })),
-        );
-      },
+      next: (page) => this.products.set(page.results.map(toProductCard)),
       error: (error) => {
         console.error('Failed to load products', error);
       },
