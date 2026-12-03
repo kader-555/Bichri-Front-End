@@ -11,8 +11,8 @@
   <select #category class="form-select" aria-label="الفئة"
           (change)="onCategory(category.value)">
     <option value="" [selected]="!filters().category">كل الفئات</option>
-    @for (c of categories(); track c.id) {
-      <option [value]="c.id" [selected]="c.id === filters().category">{{ c.name }}</option>
+    @for (c of categoryOptions(); track c.id) {
+      <option [value]="c.id" [selected]="c.id === filters().category">{{ c.label }}</option>
     }
   </select>
 

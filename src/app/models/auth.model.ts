@@ -21,6 +21,17 @@ export interface TokenPair {
     refresh : string ; 
 }
 
+// PATCH /accounts/me/ body (JSON). All fields are optional.
+export type MeUpdate = Partial<
+    Pick<Me, 'first_name' | 'last_name' | 'email' | 'phone_number' | 'whatsapp_number'>
+>;
+
+// POST /accounts/me/password/ body.
+export interface ChangePasswordRequest {
+    old_password: string;
+    new_password: string;
+}
+
 // MeSerializer response : GET/PATCH /accounts/me/.
 export interface Me {
   id: number;

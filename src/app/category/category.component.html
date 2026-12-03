@@ -1,30 +1,52 @@
-<nav
-    class="category-nav 
-    container-fluid 
-    overflow-x-auto 
-    py-2">
-        <ul
-            class="category-list
-            d-flex
-            align-items-center
-            justify-content-start 
-            justify-content-lg-center 
-            gap-3 list-unstyled 
-            m-0 
-            p-0"
-            >
-                @for (category of categories; track $index) {
-                    <li>
-                        <a
-                         href="#" 
-                         class="category-link 
-                                text-decoration-none 
-                                text-nowrap"
-                        >
-                            {{category}}
-                        </a>
-                    </li>
-                }
-                
-        </ul>
-</nav>
+@if (visible()) {
+  <section class="category-section" aria-labelledby="category-title" [attr.aria-busy]="loading()">
+    <div class="category-head">
+      <h2 id="category-title" class="category-title">{{ text.title }}</h2>
+      <a routerLink="/products" class="see-all">
+        {{ text.seeAll }}
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="category-row">
+      @if (canPrev()) {
+        <button type="button" class="row-arrow arrow-prev" [attr.aria-label]="text.prev" (click)="scroll(-1)">
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </button>
+      }
+
+      <ul #track class="category-track" (scroll)="updateArrows()">
+        @if (loading()) {
+          @for (i of skeletons; track i) {
+            <li class="category-item" aria-hidden="true">
+              <div class="tile">
+                <span class="tile-icon skeleton"></span>
+                <span class="skeleton-name">
+                  <span class="skeleton-line skeleton"></span>
+                  <span class="skeleton-line short skeleton"></span>
+                </span>
+              </div>
+            </li>
+          }
+        } @else {
+          @for (category of mainCategories(); track category.id) {
+            <li class="category-item">
+              <a class="tile" routerLink="/products" [queryParams]="{ category: category.id }">
+                <span class="tile-icon">
+                  <i [class]="'bi bi-' + (category.icon || 'grid')" aria-hidden="true"></i>
+                </span>
+                <span class="tile-name">{{ category.name }}</span>
+              </a>
+            </li>
+          }
+        }
+      </ul>
+
+      @if (canNext()) {
+        <button type="button" class="row-arrow arrow-next" [attr.aria-label]="text.next" (click)="scroll(1)">
+          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        </button>
+      }
+    </div>
+  </section>
+}

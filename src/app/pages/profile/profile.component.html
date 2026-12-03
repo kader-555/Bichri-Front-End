@@ -1,0 +1,207 @@
+<main class="profile-page" dir="rtl">
+  <div class="container">
+    <header class="profile-head">
+      <h1 class="heading-primary">{{ text.title }}</h1>
+      <p>{{ text.subtitle }}</p>
+    </header>
+
+    @if (user(); as u) {
+      <div class="row g-4">
+        <!-- ===== Avatar card (right in RTL) ===== -->
+        <aside class="col-lg-4">
+          <section class="profile-card avatar-card" aria-labelledby="avatar-name">
+            <div class="avatar-wrap" [class.is-preview]="previewUrl()">
+              <img class="avatar-img" [src]="avatarUrl()" (error)="onAvatarError($event)" alt="" />
+              @if (avatarBusy()) {
+                <span class="avatar-busy"><span class="spinner-border" role="status"></span></span>
+              }
+            </div>
+
+            <h2 id="avatar-name" class="avatar-name">{{ fullName() }}</h2>
+            <p class="avatar-username" dir="ltr">&#64;{{ u.username }}</p>
+            <p class="avatar-since">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              {{ text.memberSince }} {{ joinDate() }}
+            </p>
+
+            <input #fileInput type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp"
+                   (change)="onFileSelected(fileInput)" tabindex="-1" aria-hidden="true" />
+
+            <div class="avatar-actions">
+              @if (pendingFile()) {
+                <button type="button" class="btn btn-accent" [disabled]="avatarBusy()" (click)="saveAvatar()">
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  {{ text.savePhoto }}
+                </button>
+                <button type="button" class="btn btn-outline-secondary avatar-btn" [disabled]="avatarBusy()" (click)="cancelAvatar()">
+                  {{ text.cancel }}
+                </button>
+              } @else {
+                <button type="button" class="btn btn-accent" [disabled]="avatarBusy()" (click)="fileInput.click()">
+                  <i class="bi bi-camera" aria-hidden="true"></i>
+                  {{ text.changePhoto }}
+                </button>
+                @if (hasImage()) {
+                  <button type="button" class="btn avatar-btn remove-btn" [disabled]="avatarBusy()" (click)="removeAvatar()">
+                    <i class="bi bi-trash3" aria-hidden="true"></i>
+                    {{ text.removePhoto }}
+                  </button>
+                }
+              }
+            </div>
+
+            <p class="avatar-hint">{{ text.photoHint }}</p>
+            @if (avatarError()) {
+              <div class="alert alert-danger py-2 mb-0" role="alert">{{ avatarError() }}</div>
+            } @else if (avatarMessage()) {
+              <div class="alert alert-success py-2 mb-0" role="status">{{ avatarMessage() }}</div>
+            }
+          </section>
+        </aside>
+
+        <div class="col-lg-8">
+          <!-- ===== Personal info ===== -->
+          <section class="profile-card" aria-labelledby="info-title">
+            <h2 id="info-title" class="card-heading">
+              <i class="bi bi-person-vcard" aria-hidden="true"></i>
+              {{ text.infoTitle }}
+            </h2>
+
+            <form [formGroup]="form" (ngSubmit)="saveInfo()" novalidate class="row g-3">
+              <div class="col-md-6">
+                <label class="field-label" for="username">{{ text.username }}</label>
+                <input id="username" class="form-control profile-input" [value]="u.username" dir="ltr" readonly disabled />
+              </div>
+              <div class="col-md-6">
+                <label class="field-label" for="joined">{{ text.joinDate }}</label>
+                <input id="joined" class="form-control profile-input" [value]="joinDate()" readonly disabled />
+              </div>
+
+              <div class="col-md-6">
+                <label class="field-label" for="first_name">{{ text.firstName }}</label>
+                <input id="first_name" class="form-control profile-input" formControlName="first_name"
+                       autocomplete="given-name" [class.is-invalid]="infoError('first_name')"
+                       (input)="clearFieldError('first_name')" />
+                @if (infoError('first_name'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+              <div class="col-md-6">
+                <label class="field-label" for="last_name">{{ text.lastName }}</label>
+                <input id="last_name" class="form-control profile-input" formControlName="last_name"
+                       autocomplete="family-name" [class.is-invalid]="infoError('last_name')"
+                       (input)="clearFieldError('last_name')" />
+                @if (infoError('last_name'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+
+              <div class="col-12">
+                <label class="field-label" for="email">{{ text.email }}</label>
+                <input id="email" type="email" class="form-control profile-input" formControlName="email" dir="ltr"
+                       autocomplete="email" [class.is-invalid]="infoError('email')"
+                       (input)="clearFieldError('email')" />
+                @if (infoError('email'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+
+              <div class="col-md-6">
+                <label class="field-label" for="phone_number">
+                  {{ text.phone }} <span class="field-hint">{{ text.phoneHint }}</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+                  <input id="phone_number" type="tel" dir="ltr" inputmode="numeric" maxlength="8"
+                         class="form-control profile-input" formControlName="phone_number" autocomplete="tel-national"
+                         [class.is-invalid]="infoError('phone_number')" (input)="clearFieldError('phone_number')" />
+                </div>
+                @if (infoError('phone_number'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+              <div class="col-md-6">
+                <label class="field-label" for="whatsapp_number">
+                  {{ text.whatsapp }} <span class="field-hint">{{ text.phoneHint }}</span>
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
+                  <input id="whatsapp_number" type="tel" dir="ltr" inputmode="numeric" maxlength="8"
+                         class="form-control profile-input" formControlName="whatsapp_number"
+                         [class.is-invalid]="infoError('whatsapp_number')" (input)="clearFieldError('whatsapp_number')" />
+                </div>
+                @if (infoError('whatsapp_number'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+
+              <div class="col-12">
+                @if (formError()) {
+                  <div class="alert alert-danger py-2" role="alert">{{ formError() }}</div>
+                }
+                @if (saved()) {
+                  <div class="alert alert-success py-2" role="status">
+                    <i class="bi bi-check-circle" aria-hidden="true"></i> {{ text.saved }}
+                  </div>
+                }
+                <button type="submit" class="btn btn-accent" [disabled]="saving()">
+                  @if (saving()) {
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    {{ text.saving }}
+                  } @else {
+                    <i class="bi bi-check2" aria-hidden="true"></i>
+                    {{ text.save }}
+                  }
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===== Password ===== -->
+          <section class="profile-card" aria-labelledby="password-title">
+            <h2 id="password-title" class="card-heading">
+              <i class="bi bi-shield-lock" aria-hidden="true"></i>
+              {{ text.passwordTitle }}
+            </h2>
+
+            <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate class="row g-3">
+              <!-- Hidden username helps password managers. -->
+              <input type="text" class="d-none" autocomplete="username" [value]="u.username" tabindex="-1" aria-hidden="true" />
+
+              <div class="col-12">
+                <label class="field-label" for="old_password">{{ text.oldPassword }}</label>
+                <input id="old_password" type="password" class="form-control profile-input" formControlName="old_password"
+                       autocomplete="current-password" dir="ltr" [class.is-invalid]="passwordFieldError('old_password')"
+                       (input)="clearPasswordError('old_password')" />
+                @if (passwordFieldError('old_password'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+              <div class="col-md-6">
+                <label class="field-label" for="new_password">{{ text.newPassword }}</label>
+                <input id="new_password" type="password" class="form-control profile-input" formControlName="new_password"
+                       autocomplete="new-password" dir="ltr" [class.is-invalid]="passwordFieldError('new_password')"
+                       (input)="clearPasswordError('new_password')" />
+                @if (passwordFieldError('new_password'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+              <div class="col-md-6">
+                <label class="field-label" for="confirm">{{ text.confirmPassword }}</label>
+                <input id="confirm" type="password" class="form-control profile-input" formControlName="confirm"
+                       autocomplete="new-password" dir="ltr" [class.is-invalid]="passwordFieldError('confirm')" />
+                @if (passwordFieldError('confirm'); as msg) { <div class="invalid-feedback d-block">{{ msg }}</div> }
+              </div>
+
+              <div class="col-12">
+                @if (passwordError()) {
+                  <div class="alert alert-danger py-2" role="alert">{{ passwordError() }}</div>
+                }
+                @if (passwordSaved()) {
+                  <div class="alert alert-success py-2" role="status">
+                    <i class="bi bi-check-circle" aria-hidden="true"></i> {{ text.passwordChanged }}
+                  </div>
+                }
+                <button type="submit" class="btn btn-accent" [disabled]="passwordSaving()">
+                  @if (passwordSaving()) {
+                    <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                    {{ text.saving }}
+                  } @else {
+                    <i class="bi bi-key" aria-hidden="true"></i>
+                    {{ text.changePassword }}
+                  }
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    }
+  </div>
+</main>

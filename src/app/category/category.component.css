@@ -1,16 +1,235 @@
-:host{
-    display: block;
-}
-.category-nav {
-    background-color: var(--color-black);
+:host {
+  display: block;
 }
 
-.category-list {
-    width: max-content;
-    min-width: 100%;
+.category-section {
+  --tile-gap: 0.75rem;
+  background: var(--color-white);
+  padding: 1.5rem 1rem 1rem;
 }
 
-.category-link {
-    color: var(--color-semi-white);
-    font-size : 14px;
+/* ================= Header: title + "see all" ================= */
+.category-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.category-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-black);
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-accent3);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.see-all:hover {
+  color: var(--color-black);
+  background: var(--color-semi-white);
+}
+
+.see-all:focus-visible {
+  outline: 2px solid var(--color-accent3);
+  outline-offset: 2px;
+}
+
+/* ================= Scrolling row ================= */
+.category-row {
+  position: relative;
+}
+
+.category-track {
+  display: flex;
+  gap: var(--tile-gap);
+  list-style: none;
+  margin: 0;
+  /* Room so the hover lift and focus ring are not cut off. */
+  padding: 0.5rem 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Firefox */
+}
+
+.category-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Mobile: about 4.5 tiles visible, so users see there is more to swipe. */
+.category-item {
+  flex: 0 0 calc((100% - 3.5 * var(--tile-gap)) / 4.5);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .category-section { --tile-gap: 1rem; padding-inline: 1.5rem; }
+  .category-item { flex-basis: calc((100% - 5 * var(--tile-gap)) / 6); }
+}
+
+@media (min-width: 992px) {
+  .category-item { flex-basis: calc((100% - 7 * var(--tile-gap)) / 8); }
+}
+
+@media (min-width: 1400px) {
+  .category-item { flex-basis: calc((100% - 9 * var(--tile-gap)) / 10); }
+}
+
+/* ================= Tile ================= */
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-black);
+  border-radius: 1rem;
+  padding: 0.25rem;
+  transition: transform 0.2s ease;
+}
+
+.tile-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 5.5rem;
+  aspect-ratio: 1;
+  border-radius: 1.25rem;
+  background: var(--color-accent4);
+  color: var(--color-accent3);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.tile-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  /* Max 2 lines; always reserve 2 lines so the tiles line up. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(2 * 1.3em);
+  overflow-wrap: anywhere;
+}
+
+a.tile:hover {
+  transform: translateY(-4px);
+}
+
+a.tile:hover .tile-icon {
+  background: var(--color-accent1);
+  color: var(--color-black);
+  box-shadow: 0 8px 18px rgba(16, 26, 44, 0.15);
+}
+
+a.tile:focus-visible {
+  outline: none;
+}
+
+a.tile:focus-visible .tile-icon {
+  background: var(--color-accent1);
+  color: var(--color-black);
+  outline: 3px solid var(--color-accent3);
+  outline-offset: 3px;
+}
+
+/* ================= Arrows (desktop only) ================= */
+.row-arrow {
+  display: none;
+  position: absolute;
+  top: calc(0.75rem + 2.75rem); /* middle of the icon box (track + tile padding) */
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-grey);
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(16, 26, 44, 0.12);
+  place-items: center;
+  cursor: pointer;
+}
+
+.row-arrow:hover {
+  background: var(--color-accent1);
+  border-color: var(--color-accent1);
+}
+
+.row-arrow:focus-visible {
+  outline: 3px solid var(--color-accent3);
+  outline-offset: 2px;
+}
+
+/* "Previous" sits on the start side (right in RTL), "next" on the end side (left). */
+.arrow-prev { inset-inline-start: -0.75rem; }
+.arrow-next { inset-inline-end: -0.75rem; }
+
+@media (min-width: 768px) {
+  .row-arrow { display: grid; }
+}
+
+/* ================= Skeleton (loading) ================= */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-semi-white) 25%,
+    var(--color-grey) 50%,
+    var(--color-semi-white) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.skeleton-line {
+  display: block;
+  width: 80%;
+  height: 0.65em;
+  border-radius: 0.35rem;
+}
+
+.skeleton-line.short {
+  width: 50%;
+}
+
+/* Same box as .tile-name (2 lines), so nothing jumps when the names arrive. */
+.skeleton-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  font-size: 0.85rem;
+  min-height: calc(2 * 1.3em);
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .tile, .tile-icon { transition: none; }
+  a.tile:hover { transform: none; }
+  .category-track { scroll-behavior: auto; }
 }

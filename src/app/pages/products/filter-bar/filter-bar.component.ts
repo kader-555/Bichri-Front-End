@@ -1,4 +1,5 @@
 import { Component, computed, input, linkedSignal, output } from '@angular/core';
+import { categoryTree } from '../../../models';
 import type { Category, City, PriceRange, ProductFilters } from '../../../models';
 import { SORT_OPTIONS, toId } from '../product-query';
 
@@ -42,6 +43,15 @@ export class FilterBarComponent {
   readonly cleared = output<void>();
 
   readonly sortOptions = SORT_OPTIONS;
+
+  /** Categories in tree order; subcategories are indented under their parent. */
+  readonly categoryOptions = computed(() =>
+    categoryTree(this.categories()).map(({ category, depth }) => ({
+      id: category.id,
+      // <option> can't be styled with padding, so indent with no-break spaces.
+      label: '   '.repeat(depth) + (depth ? '- ' : '') + category.name,
+    })),
+  );
 
   /** Show "clear all" only when a real filter is set (not just page/sort). */
   readonly hasFilters = computed(() => {

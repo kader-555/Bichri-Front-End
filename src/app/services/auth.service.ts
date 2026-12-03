@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, catchError, map, of, switchMap, tap } from 'rxjs';
 import { environment } from '../../environments/environment';
-import type { LoginRequest, Me, RegisterRequest, TokenPair } from '../models';
+import type { ChangePasswordRequest, LoginRequest, Me, MeUpdate, RegisterRequest, TokenPair } from '../models';
 
 const ACCESS_KEY = 'bichri_access';
 const REFRESH_KEY = 'bichri_refresh';
@@ -42,6 +42,37 @@ export class AuthService {
     return this.http
       .get<Me>(`${this.apiUrl}/me/`)
       .pipe(tap((user) => this.currentUser.set(user)));
+  }
+
+  // --------- Profile ---------
+  // Each call updates currentUser, so the header changes right away.
+
+  /** PATCH /accounts/me/ with the profile fields (JSON). */
+  updateMe(data: MeUpdate): Observable<Me> {
+    return this.http
+      .patch<Me>(`${this.apiUrl}/me/`, data)
+      .pipe(tap((user) => this.currentUser.set(user)));
+  }
+
+  /** PATCH /accounts/me/ with a new profile image (multipart). */
+  uploadAvatar(file: File): Observable<Me> {
+    const formData = new FormData();
+    formData.append('image', file);
+    return this.http
+      .patch<Me>(`${this.apiUrl}/me/`, formData)
+      .pipe(tap((user) => this.currentUser.set(user)));
+  }
+
+  /** Removes the profile image (the server also deletes the file). */
+  removeAvatar(): Observable<Me> {
+    return this.http
+      .patch<Me>(`${this.apiUrl}/me/`, { image: null })
+      .pipe(tap((user) => this.currentUser.set(user)));
+  }
+
+  /** POST /accounts/me/password/. Tokens stay valid, no need to log in again. */
+  changePassword(data: ChangePasswordRequest): Observable<{ detail: string }> {
+    return this.http.post<{ detail: string }>(`${this.apiUrl}/me/password/`, data);
   }
 
   /** On app start: if a token is saved, load the user; if it fails, log out silently. */

@@ -6,9 +6,9 @@
         <section class="profile-card">
           <img class="profile-avatar" [src]="avatarUrl()" (error)="onImageError($event, defaultAvatar)" alt="" />
 
-          <button type="button" class="profile-edit" aria-label="تعديل الملف الشخصي" title="تعديل الملف الشخصي">
+          <a routerLink="/profile" class="profile-edit" aria-label="تعديل الملف الشخصي" title="تعديل الملف الشخصي">
             <i class="bi bi-pencil-square" aria-hidden="true"></i>
-          </button>
+          </a>
 
           <h1 class="profile-name">{{ fullName() }}</h1>
           <p class="profile-username" dir="ltr">&#64;{{ user()?.username }}</p>
