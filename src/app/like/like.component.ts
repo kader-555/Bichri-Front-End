@@ -2,6 +2,7 @@ import { Component, inject, input, linkedSignal, signal } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { AuthService } from '../services/auth.service';
 import { AuthModalService } from '../services/auth-modal.service';
+import type { ProductCard } from '../models';
 
 @Component({
   selector: 'like',
@@ -13,13 +14,13 @@ export class LikeComponent {
   private auth = inject(AuthService);
   private modal = inject(AuthModalService);
 
-  productId = input.required<number>();
+  // productId = input.required<number>();
   nbLikes = input(0);
   isLiked = input(false);
-
+  product = input.required<ProductCard>();
   /** Start from the inputs, then change locally when clicked. */
-  liked = linkedSignal(() => this.isLiked());
-  count = linkedSignal(() => this.nbLikes());
+  liked = linkedSignal({ source: this.product, computation: (p) => p.isLiked });
+  count = linkedSignal({ source: this.product, computation: (p) => p.nbLikes });
   private busy = signal(false);
 
   onLike(): void {
@@ -37,8 +38,8 @@ export class LikeComponent {
     this.busy.set(true);
 
     const request$ = wasLiked
-      ? this.productService.unlikeProduct(this.productId())
-      : this.productService.likeProduct(this.productId());
+      ? this.productService.unlikeProduct(this.product().id)
+      : this.productService.likeProduct(this.product().id);
 
     request$.subscribe({
       next: (state) => {
