@@ -16,9 +16,9 @@ export class ProductListComponent implements OnInit {
 
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
-      next: (products) => {
+      next: (page) => {
         this.products.set(
-          products.map((product) => ({
+          page.results.map((product) => ({
             id: product.id,
             title: product.title,
             price: Number(product.price),

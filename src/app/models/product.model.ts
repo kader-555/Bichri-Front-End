@@ -21,3 +21,27 @@ export interface Product {
   city: City | null;
   images: ProductImage[];
 }
+
+/** Body for POST /products/list/ and PATCH /products/<id>/. */
+export interface ProductPayload {
+  title: string;
+  /** DRF accepts a number or a decimal string. */
+  price: number | string;
+  description: string;
+  is_available: boolean;
+  category_id: number;
+  city_id: number;
+}
+
+/** Query filters for GET /products/list/. All optional. */
+export interface ProductFilters {
+  seller?: number;
+  category?: number;
+  city?: number;
+  is_available?: boolean;
+  min_price?: number;
+  max_price?: number;
+  search?: string;
+  /** e.g. "price", "-price", "-created_at" */
+  ordering?: string;
+}
