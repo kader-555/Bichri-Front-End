@@ -56,6 +56,10 @@ export class ProductService  {
     formData.append('position',String(position));
     return this.http.post<ProductImage>(`${this.baseUrl}/${productId}/images/`, formData);
   }
+  
+  updateImagePosition(imageId: number, position: number): Observable<ProductImage> {
+    return this.http.patch<ProductImage>(`${this.baseUrl}/images/${imageId}/`, { position });
+  }
 
   deleteImage(imageId : number) : Observable<void>{
     return this.http.delete<void>(`${this.baseUrl}/images/${imageId}/`)

@@ -23,7 +23,7 @@ export class ProductListComponent implements OnInit {
             title: product.title,
             price: Number(product.price),
             imgSrc: product.images[0]?.image ?? '',
-            nbLikes: 0,
+            nbLikes: product.likes_count,
           })),
         );
       },

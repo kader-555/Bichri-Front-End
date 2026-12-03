@@ -11,5 +11,7 @@ export const routes: Routes = [
     {path : "product/:id", component : ProductDetailsComponent},
     { path: 'publish', component: PublishComponent, canActivate: [authGuard], title: 'نشر إعلان | Bichri' },
     { path: 'my-products', component: MyProductsComponent, canActivate: [authGuard], title: 'إعلاناتي | Bichri' },
+    { path: 'product/:id/edit', component: PublishComponent, canActivate: [authGuard], title: 'تعديل الإعلان | Bichri' },
+    
     {path : "**", component : NotFoundComponent},
 ];

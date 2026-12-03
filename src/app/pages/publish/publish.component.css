@@ -258,3 +258,33 @@ textarea.publish-input {
 @media (max-width: 991.98px) {
   .publish-sidebar { position: static; }
 }
+/* ----- Edit mode ----- */
+.page-loading {
+  display: grid;
+  place-items: center;
+  min-height: 40vh;
+  color: var(--color-accent2);
+}
+
+.availability {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-grey);
+}
+
+.form-switch .form-check-input {
+  width: 2.75em;
+  height: 1.4em;
+  cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: var(--color-accent1);
+  border-color: var(--color-accent1);
+}
+
+.form-switch .form-check-label {
+  font-weight: 600;
+  margin-inline-start: 0.5rem;
+  cursor: pointer;
+}
