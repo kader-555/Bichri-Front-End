@@ -1,0 +1,194 @@
+<main class="publish-page" dir="rtl">
+  <div class="container">
+    <header class="publish-head">
+      <h1 class="heading-primary">أضف إعلانك</h1>
+      <p>أضف صورًا واضحة وتفاصيل دقيقة ليصل إعلانك إلى أكبر عدد من المشترين.</p>
+    </header>
+
+    @if (generalError()) {
+      <div class="alert alert-danger" role="alert">{{ generalError() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="row g-4">
+      <!-- ===== Form column ===== -->
+      <div class="col-lg-8">
+        <!-- 1. Photos -->
+        <section class="publish-card">
+          <h2 class="card-heading"><span class="step-num">1</span> الصور</h2>
+          <p class="card-hint">
+            الصورة الأولى هي الغلاف. حتى {{ maxImages }} صور، و5 ميغابايت كحد أقصى لكل صورة.
+          </p>
+
+          <div class="image-grid">
+            @for (img of images(); track img.url; let i = $index) {
+              <div class="image-tile">
+                <img [src]="img.url" alt="" />
+
+                @if (i === 0) {
+                  <span class="cover-badge">الغلاف</span>
+                } @else {
+                  <button type="button" class="tile-btn cover-btn" (click)="makeCover(i)"
+                          title="اجعلها الغلاف" aria-label="اجعلها الغلاف">
+                    <i class="bi bi-star" aria-hidden="true"></i>
+                  </button>
+                }
+
+                <button type="button" class="tile-btn remove-btn" (click)="removeImage(i)"
+                        aria-label="حذف الصورة">
+                  <i class="bi bi-x-lg" aria-hidden="true"></i>
+                </button>
+              </div>
+            }
+
+            @if (images().length < maxImages) {
+              <label class="dropzone" [class.dragging]="dragging()"
+                     (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
+                <input type="file" accept="image/*" multiple class="visually-hidden"
+                       (change)="onFilesSelected($event)" />
+                <i class="bi bi-camera" aria-hidden="true"></i>
+                <span>أضف صورًا</span>
+                <small>{{ images().length }} / {{ maxImages }}</small>
+              </label>
+            }
+          </div>
+
+          @if (imageError()) {
+            <div class="invalid-feedback d-block mt-2">{{ imageError() }}</div>
+          }
+        </section>
+
+        <!-- 2. Details -->
+        <section class="publish-card">
+          <h2 class="card-heading"><span class="step-num">2</span> تفاصيل الإعلان</h2>
+
+          <div class="field">
+            <label for="title" class="field-label">
+              العنوان
+              <span class="char-count">{{ formValue().title?.length ?? 0 }} / {{ titleMax }}</span>
+            </label>
+            <input id="title" type="text" class="form-control publish-input"
+                   placeholder="مثال: هاتف سامسونج A54 بحالة ممتازة"
+                   formControlName="title" [maxlength]="titleMax"
+                   [class.is-invalid]="isInvalid('title')" />
+            @if (isInvalid('title')) {
+              <div class="invalid-feedback d-block">العنوان مطلوب</div>
+            }
+          </div>
+
+          <div class="field">
+            <label for="category" class="field-label">الفئة</label>
+            <select id="category" class="form-select publish-input" formControlName="category_id"
+                    [class.is-invalid]="isInvalid('category_id')">
+              <option [ngValue]="null" disabled>اختر الفئة</option>
+              @for (group of categoryGroups(); track group.parent.id) {
+                @if (group.children.length) {
+                  <optgroup [label]="group.parent.name">
+                    @for (child of group.children; track child.id) {
+                      <option [ngValue]="child.id">{{ child.name }}</option>
+                    }
+                  </optgroup>
+                } @else {
+                  <option [ngValue]="group.parent.id">{{ group.parent.name }}</option>
+                }
+              }
+            </select>
+            @if (isInvalid('category_id')) {
+              <div class="invalid-feedback d-block">اختر فئة</div>
+            }
+          </div>
+
+          <div class="field mb-0">
+            <label for="description" class="field-label">
+              الوصف
+              <span class="char-count">{{ formValue().description?.length ?? 0 }} / {{ descriptionMax }}</span>
+            </label>
+            <textarea id="description" class="form-control publish-input" rows="5"
+                      placeholder="صف حالة المنتج، مواصفاته، وسبب البيع..."
+                      formControlName="description" [maxlength]="descriptionMax"
+                      [class.is-invalid]="isInvalid('description')"></textarea>
+            @if (isInvalid('description')) {
+              <div class="invalid-feedback d-block">الوصف مطلوب</div>
+            }
+          </div>
+        </section>
+
+        <!-- 3. Price & location -->
+        <section class="publish-card">
+          <h2 class="card-heading"><span class="step-num">3</span> السعر والموقع</h2>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="price" class="field-label">السعر</label>
+              <div class="input-group">
+                <input id="price" type="number" min="1" inputmode="decimal"
+                       class="form-control publish-input" placeholder="0"
+                       formControlName="price" [class.is-invalid]="isInvalid('price')" />
+                <span class="input-group-text">أوقية جديدة</span>
+              </div>
+              @if (isInvalid('price')) {
+                <div class="invalid-feedback d-block">أدخل سعرًا صحيحًا</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="city" class="field-label">المدينة</label>
+              <select id="city" class="form-select publish-input" formControlName="city_id"
+                      [class.is-invalid]="isInvalid('city_id')">
+                <option [ngValue]="null" disabled>اختر المدينة</option>
+                @for (city of cities(); track city.id) {
+                  <option [ngValue]="city.id">{{ city.name }}</option>
+                }
+              </select>
+              @if (isInvalid('city_id')) {
+                <div class="invalid-feedback d-block">اختر مدينة</div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== Sidebar ===== -->
+      <aside class="col-lg-4">
+        <div class="publish-sidebar">
+          <div class="publish-card">
+            <p class="preview-label">معاينة الإعلان</p>
+            <div class="preview-img">
+              @if (images().length) {
+                <img [src]="images()[0].url" alt="" />
+              } @else {
+                <i class="bi bi-image" aria-hidden="true"></i>
+              }
+            </div>
+            <p class="preview-title">{{ formValue().title || 'عنوان إعلانك' }}</p>
+            <p class="preview-price">
+              @if (formValue().price) {
+                {{ formValue().price | number: '1.0-2' }} أوقية جديدة
+              } @else {
+                — أوقية جديدة
+              }
+            </p>
+            <p class="preview-city">
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              {{ cityName() ?? 'المدينة' }}
+            </p>
+          </div>
+
+          <button type="submit" class="btn publish-submit w-100" [disabled]="submitting()">
+            @if (submitting()) {
+              <span class="spinner-border spinner-border-sm ms-2" aria-hidden="true"></span>
+              جارٍ النشر...
+            } @else {
+              نشر الإعلان
+            }
+          </button>
+
+          <ul class="tips">
+            <li>استخدم صورًا واضحة بإضاءة جيدة.</li>
+            <li>اذكر الحالة الحقيقية للمنتج.</li>
+            <li>ضع سعرًا مناسبًا للسوق.</li>
+          </ul>
+        </div>
+      </aside>
+    </form>
+  </div>
+</main>
