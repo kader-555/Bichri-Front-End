@@ -1,0 +1,12 @@
+<section class="empty-state" dir="rtl">
+  <img class="empty-state-img" [src]="image()" alt="" />
+
+  <h2 class="empty-state-title">{{ title() }}</h2>
+  @if (message()) {
+    <p class="empty-state-message">{{ message() }}</p>
+  }
+
+  <div class="empty-state-actions">
+    <ng-content />
+  </div>
+</section>

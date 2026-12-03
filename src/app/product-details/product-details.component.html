@@ -1,6 +1,18 @@
 <section class="product-details">
   @if (loading()){
     <p role="status">جارٍ تحميل المنتج...</p>
+  } @else if (notFound()) {
+    <app-empty-state
+      image="/images/no_result.webp"
+      title="المنتج غير موجود"
+      message="ربما تم بيعه أو حذفه من طرف البائع."
+    >
+      <a routerLink="/products" class="btn btn-accent">
+        <i class="bi bi-grid" aria-hidden="true"></i>
+        تصفّح المنتجات
+      </a>
+      <a routerLink="/" class="btn btn-light">العودة إلى الرئيسية</a>
+    </app-empty-state>
   } @else if (errorMessage()){
     <p role="alert">{{ errorMessage() }}</p>
   }@else if(product() ; as currentProduct){

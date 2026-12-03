@@ -8,7 +8,7 @@ import {
   } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { catchError,finalize,of,switchMap } from 'rxjs';
 import { ImagesComponent } from './images/images.component';
@@ -16,6 +16,7 @@ import { CategoryPathComponent } from './category-path/category-path.component';
 import { ContentComponent } from './content/content.component';
 import { BuyComponent } from './buy/buy.component';
 import { ProductService } from '../services/product.service';
+import { EmptyStateComponent } from '../shared/empty-state/empty-state.component';
 
 import type { Category,Product } from '../models';
 
@@ -26,6 +27,8 @@ import type { Category,Product } from '../models';
     CategoryPathComponent,
     ContentComponent,
     BuyComponent,
+    EmptyStateComponent,
+    RouterLink,
   ],
   templateUrl: './product-details.component.html',
   styleUrl: './product-details.component.css',
@@ -35,6 +38,8 @@ export class ProductDetailsComponent implements OnInit{
   readonly categories = signal<Category[]>([]);
   readonly loading = signal(true);
   readonly errorMessage = signal('');
+  /** The product doesn't exist (404) or the id in the URL is invalid. */
+  readonly notFound = signal(false);
 
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
@@ -71,20 +76,21 @@ export class ProductDetailsComponent implements OnInit{
             this.loading.set(true);
             this.product.set(null);
             this.errorMessage.set('');
+            this.notFound.set(false);
 
             if(!Number.isInteger(id) || id<=0){
-              this.errorMessage.set('معرّف المنتج غير صالح');
+              this.notFound.set(true);
               this.loading.set(false);
               return of(null);
             }
 
             return this.productService.getProduct(id).pipe(
               catchError((error : HttpErrorResponse) =>{
-                this.errorMessage.set(
-                  error.status === 404
-                    ? 'المنتج غير موجود'
-                    : 'تعذّر تحميل المنتج'
-                );
+                if (error.status === 404) {
+                  this.notFound.set(true);
+                } else {
+                  this.errorMessage.set('تعذّر تحميل المنتج');
+                }
                 return of(null)
               }),
               finalize(() => this.loading.set(false)),

@@ -26,11 +26,16 @@
   } @else if (errorMessage()) {
     <p class="products-state" role="alert">{{ errorMessage() }}</p>
   } @else if (products().length === 0) {
-    <div class="products-empty">
-      <i class="bi bi-search" aria-hidden="true"></i>
-      <p>لا توجد منتجات مطابقة</p>
-      <button type="button" class="btn btn-light" (click)="clearFilters()">مسح الفلاتر</button>
-    </div>
+    <app-empty-state
+      image="/images/no_result.webp"
+      title="لا توجد منتجات مطابقة"
+      message="جرّب كلمات بحث أخرى أو غيّر الفلاتر."
+    >
+      <button type="button" class="btn btn-accent" (click)="clearFilters()">
+        <i class="bi bi-x-circle" aria-hidden="true"></i>
+        مسح الفلاتر
+      </button>
+    </app-empty-state>
   } @else {
     <div class="row g-3">
       @for (product of products(); track product.id) {

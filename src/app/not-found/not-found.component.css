@@ -1,0 +1,63 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 70vh;
+  padding: 40px 20px 60px;
+  text-align: center;
+}
+
+.not-found-img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.not-found-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.not-found-text {
+  max-width: 440px;
+  margin: 0;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.not-found-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 8px;
+  background-color: var(--color-accent1);
+  color: var(--color-black);
+  font-weight: 600;
+}
+
+.not-found-home:hover {
+  background-color: var(--color-black);
+  color: var(--color-accent1);
+}
+
+.not-found-browse {
+  color: var(--color-accent3);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

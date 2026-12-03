@@ -7,12 +7,13 @@ import { ProductService } from '../../services/product.service';
 import { AuthService } from '../../services/auth.service';
 import { ProductCardComponent } from '../../product-card/product-card.component';
 import { FilterBarComponent } from './filter-bar/filter-bar.component';
+import { EmptyStateComponent } from '../../shared/empty-state/empty-state.component';
 import { PAGE_SIZE, readFilters } from './product-query';
 import { toProductCard, type Category, type City, type PriceRange, type ProductCard, type ProductFilters } from '../../models';
 
 @Component({
   selector: 'app-products',
-  imports: [ProductCardComponent, FilterBarComponent],
+  imports: [ProductCardComponent, FilterBarComponent, EmptyStateComponent],
   templateUrl: './products.component.html',
   styleUrl: './products.component.css',
 })
