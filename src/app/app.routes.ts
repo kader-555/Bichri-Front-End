@@ -4,9 +4,12 @@ import { ProductDetailsComponent } from './product-details/product-details.compo
 import { NotFoundComponent } from './not-found/not-found.component';
 import { PublishComponent } from './pages/publish/publish.component';
 import { authGuard } from './guards/auth.guard';
+import { MyProductsComponent } from './pages/my-products/my-products.component';
+
 export const routes: Routes = [
     { path : "", component : HomeComponent, title : "Bichri" },
     {path : "product/:id", component : ProductDetailsComponent},
     { path: 'publish', component: PublishComponent, canActivate: [authGuard], title: 'نشر إعلان | Bichri' },
-    {path : "**", component : NotFoundComponent}
+    { path: 'my-products', component: MyProductsComponent, canActivate: [authGuard], title: 'إعلاناتي | Bichri' },
+    {path : "**", component : NotFoundComponent},
 ];

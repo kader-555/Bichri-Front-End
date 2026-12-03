@@ -1,0 +1,169 @@
+<main class="my-products-page" dir="rtl">
+  <div class="container">
+    <div class="row g-4">
+      <!-- ===== Profile card (right in RTL) ===== -->
+      <aside class="col-lg-4">
+        <section class="profile-card">
+          <img class="profile-avatar" [src]="avatarUrl()" (error)="onImageError($event, defaultAvatar)" alt="" />
+
+          <button type="button" class="profile-edit" aria-label="تعديل الملف الشخصي" title="تعديل الملف الشخصي">
+            <i class="bi bi-pencil-square" aria-hidden="true"></i>
+          </button>
+
+          <h1 class="profile-name">{{ fullName() }}</h1>
+          <p class="profile-username" dir="ltr">&#64;{{ user()?.username }}</p>
+
+          <div class="profile-stats">
+            <div class="stat">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              <strong>{{ memberSince() }}</strong>
+              <span>عضو منذ</span>
+            </div>
+            <div class="stat">
+              <i class="bi bi-chat-heart" aria-hidden="true"></i>
+              <strong dir="ltr">{{ likesLabel() }}</strong>
+              <span>إعجاب</span>
+            </div>
+            <div class="stat">
+              <i class="bi bi-megaphone" aria-hidden="true"></i>
+              <strong>{{ counts().all }}</strong>
+              <span>إعلانًا</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- ===== Ads list ===== -->
+      <section class="col-lg-8">
+        <div class="list-head">
+          <nav class="tabs" role="tablist">
+            @for (t of tabs; track t.id) {
+              <button type="button" role="tab" class="tab"
+                      [class.active]="tab() === t.id" [attr.aria-selected]="tab() === t.id"
+                      (click)="selectTab(t.id)">
+                {{ t.label }} ({{ counts()[t.id] }})
+              </button>
+            }
+          </nav>
+
+          <a routerLink="/publish" class="btn add-btn text-nowrap">
+            إضافة منتج
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger d-flex align-items-center justify-content-between" role="alert">
+            {{ error() }}
+            <button type="button" class="btn btn-sm btn-light" (click)="load()">إعادة المحاولة</button>
+          </div>
+        }
+
+        @if (loading()) {
+          <ul class="ad-list" aria-hidden="true">
+            @for (i of [1, 2, 3]; track i) {
+              <li class="ad-row skeleton">
+                <div class="ad-thumb"></div>
+                <div class="ad-info">
+                  <span class="sk-line w-75"></span>
+                  <span class="sk-line w-50"></span>
+                </div>
+              </li>
+            }
+          </ul>
+        } @else if (products().length === 0) {
+          <div class="empty-state">
+            <i class="bi bi-megaphone" aria-hidden="true"></i>
+            <p>{{ emptyMessage() }}</p>
+            @if (tab() === 'all') {
+              <a routerLink="/publish" class="btn add-btn">أضف منتجك الأول</a>
+            }
+          </div>
+        } @else {
+          <ul class="ad-list">
+            @for (p of products(); track p.id) {
+              <li class="ad-row" [class.is-sold]="!p.is_available">
+                <a [routerLink]="['/product', p.id]" class="ad-thumb">
+                  <img [src]="coverOf(p)" (error)="onImageError($event, placeholderImage)" alt="" />
+                </a>
+
+                <div class="ad-info">
+                  <a [routerLink]="['/product', p.id]" class="ad-title">{{ p.title }}</a>
+
+                  <div class="pills">
+                    @if (p.is_available) {
+                      <span class="pill pill-available">متاح</span>
+                    } @else {
+                      <span class="pill pill-sold">تم بيعه</span>
+                    }
+                    @if (p.category) {
+                      <span class="pill">{{ p.category.name }}</span>
+                    }
+                    <span class="pill">
+                      <span dir="ltr">{{ p.price | number: '1.0-2' }}</span> أوقية (MRU)
+                    </span>
+                    <span class="pill">
+                      {{ p.likes_count }} <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                      <span class="visually-hidden">إعجاب</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="ad-side">
+                  @if (confirmDeleteId() === p.id) {
+                    <span class="confirm-text">حذف نهائي؟</span>
+                    <div class="d-flex gap-2">
+                      <button type="button" class="btn btn-sm btn-danger"
+                              [disabled]="busyId() === p.id" (click)="confirmDelete(p)">نعم</button>
+                      <button type="button" class="btn btn-sm btn-light" (click)="cancelDelete()">إلغاء</button>
+                    </div>
+                  } @else {
+                    <div class="menu-wrap">
+                      <button type="button" class="menu-btn" aria-label="خيارات"
+                              [attr.aria-expanded]="openMenuId() === p.id"
+                              [disabled]="busyId() === p.id"
+                              (click)="toggleMenu(p.id, $event)">
+                        <i class="bi bi-three-dots-vertical" aria-hidden="true"></i>
+                      </button>
+
+                      @if (openMenuId() === p.id) {
+                        <div class="menu" role="menu">
+                          <button type="button" role="menuitem" (click)="toggleAvailability(p)">
+                            @if (p.is_available) {
+                              <i class="bi bi-check2-circle" aria-hidden="true"></i> تحديد كمُباع
+                            } @else {
+                              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> إعادة العرض
+                            }
+                          </button>
+                          <button type="button" role="menuitem" class="danger" (click)="askDelete(p.id)">
+                            <i class="bi bi-trash3" aria-hidden="true"></i> حذف
+                          </button>
+                        </div>
+                      }
+                    </div>
+
+                    <a class="btn edit-btn" [routerLink]="['/product', p.id, 'edit']">
+                      تعديل
+                      <i class="bi bi-pencil-square" aria-hidden="true"></i>
+                    </a>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+
+          @if (hasMore()) {
+            <div class="text-center">
+              <button type="button" class="btn load-more" [disabled]="loadingMore()" (click)="loadMore()">
+                @if (loadingMore()) {
+                  <span class="spinner-border spinner-border-sm ms-2" aria-hidden="true"></span>
+                }
+                تحميل المزيد
+              </button>
+            </div>
+          }
+        }
+      </section>
+    </div>
+  </div>
+</main>

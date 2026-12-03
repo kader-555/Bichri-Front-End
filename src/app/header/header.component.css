@@ -94,21 +94,6 @@
 }
 
 /* Publish button  */
-.publish-btn {
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--color-white);
-  color: var(--color-black);
-  font-weight: 200;
-  border: none;
-}
-
-.publish-btn:hover {
-  background-color: var(--color-accent3);
-  color: var(--color-white);
-}
 /* Logged-in user */
 .user-chip {
   display: inline-flex;

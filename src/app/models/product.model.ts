@@ -20,6 +20,9 @@ export interface Product {
   category: Category | null;
   city: City | null;
   images: ProductImage[];
+  likes_count: number;
+  /** false when logged out. */
+  is_liked: boolean;
 }
 
 /** Body for POST /products/list/ and PATCH /products/<id>/. */
@@ -44,4 +47,8 @@ export interface ProductFilters {
   search?: string;
   /** e.g. "price", "-price", "-created_at" */
   ordering?: string;
+    /** Page number, starts at 1. */
+  page?: number;
+  /** Items per page (backend max 100). */
+  page_size?: number;
 }

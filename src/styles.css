@@ -80,3 +80,20 @@ textarea {
 body.auth-modal-open {
   overflow: hidden;
 }
+
+/* "Add ad" button: used in the header and on the my-products page */
+.publish-btn {
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-weight: 200;
+  border: none;
+}
+
+.publish-btn:hover {
+  background-color: var(--color-accent3);
+  color: var(--color-white);
+}

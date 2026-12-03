@@ -26,10 +26,10 @@
     <!-- Auth -->
     <div class="header-auth d-flex align-items-center gap-2">
       @if (auth.isLoggedIn()) {
-        <span class="user-chip text-nowrap" [title]="displayName()">
+        <a routerLink="/my-products" class="user-chip text-nowrap" [title]="displayName()">
           <img class="user-avatar" [src]="avatarUrl()" (error)="onAvatarError($event)" alt="" />
           <span class="user-name">{{ displayName() }}</span>
-        </span>
+        </a>
 
         <button type="button" class="logout-btn btn btn-light text-nowrap"
                 (click)="logout()" aria-label="تسجيل الخروج">

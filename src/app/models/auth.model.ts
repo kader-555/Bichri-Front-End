@@ -32,4 +32,6 @@ export interface Me {
   whatsapp_number: string | null;
   date_joined: string;
   image: string | null;
+  /** Total likes on all of the user's products. */
+  likes_received: number;
 }
