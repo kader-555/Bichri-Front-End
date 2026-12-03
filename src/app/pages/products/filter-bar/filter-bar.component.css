@@ -18,14 +18,6 @@
 
 .form-select { width: auto; min-width: 150px; }
 
-.price-range {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.price-range .form-control { width: 110px; }
-
 .available-check {
   display: inline-flex;
   align-items: center;
@@ -69,6 +61,100 @@
 
 .search-chip button:hover { background: rgba(49, 60, 107, 0.12); }
 
+/* ----- Price slider ----- */
+.price-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 240px;
+  max-width: 320px;
+}
+
+.price-label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.price-text {
+  font-size: 14px;
+}
+
+.price-slider {
+  position: relative;
+  height: 22px;
+}
+
+/* The visible track, right to left: grey | green between handles | grey */
+.price-slider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 11px;   /* half a handle, so the green lines up with handle centers */
+  right: 11px;
+  height: 8px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    to left, /* RTL: 0% is on the right, like the handles */
+    var(--color-grey) var(--from),
+    var(--color-accent1) var(--from),
+    var(--color-accent1) var(--to),
+    var(--color-grey) var(--to)
+  );
+}
+
+/* The two real inputs: invisible, stacked, only the handles clickable */
+.price-slider input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.price-slider input.on-top { z-index: 2; }
+
+.price-slider input::-webkit-slider-runnable-track {
+  height: 22px;
+  background: none;
+}
+
+.price-slider input::-moz-range-track {
+  background: none;
+}
+
+.price-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-black);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.price-slider input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-black);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.price-slider input:active::-webkit-slider-thumb { cursor: grabbing; }
+
+.price-slider input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-accent2);
+  outline-offset: 2px;
+}
+
 .clear-btn {
   display: inline-flex;
   align-items: center;
@@ -82,8 +168,7 @@
 }
 
 @media (width < 768px) {
-  .form-select,
-  .price-range { flex: 1 1 100%; }
-  .price-range .form-control { flex: 1; width: auto; }
+  .form-select { flex: 1 1 100%; }
+  .price-filter { flex: 1 1 100%; max-width: none; }
   .sort-select { margin-inline-start: 0; }
 }

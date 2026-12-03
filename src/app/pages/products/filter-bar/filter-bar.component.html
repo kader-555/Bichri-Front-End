@@ -24,15 +24,27 @@
     }
   </select>
 
-  <div class="price-range">
-    <input #minPrice type="number" min="0" inputmode="numeric" class="form-control"
-           placeholder="أدنى سعر" aria-label="أدنى سعر"
-           [value]="filters().min_price ?? ''" (change)="onMinPrice(minPrice.value)" />
-    <span aria-hidden="true">–</span>
-    <input #maxPrice type="number" min="0" inputmode="numeric" class="form-control"
-           placeholder="أعلى سعر" aria-label="أعلى سعر"
-           [value]="filters().max_price ?? ''" (change)="onMaxPrice(maxPrice.value)" />
-  </div>
+  @if (scale()) {
+    <div class="price-filter">
+      <span class="price-label">السعر (أوقية جديدة)</span>
+
+      <div class="price-slider"
+           [style.--from]="fill().from + '%'"
+           [style.--to]="fill().to + '%'">
+        <input #minRange type="range"
+               min="0" [max]="positions" step="1" [value]="minPos()"
+               [class.on-top]="minPos() >= positions - 10"
+               aria-label="أدنى سعر"
+               (input)="onMinInput(minRange)" (change)="commitPrice()" />
+        <input #maxRange type="range"
+               min="0" [max]="positions" step="1" [value]="maxPos()"
+               aria-label="أعلى سعر"
+               (input)="onMaxInput(maxRange)" (change)="commitPrice()" />
+      </div>
+
+      <span class="price-text">من {{ minDraft() }} الى {{ maxDraft() }} أوقية جديدة</span>
+    </div>
+  }
 
   <label class="available-check">
     <input #available type="checkbox" class="form-check-input"

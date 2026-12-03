@@ -58,3 +58,9 @@ export interface LikeState {
   is_liked: boolean;
   likes_count: number;
 }
+
+/** GET /products/price-range/ */
+export interface PriceRange {
+  min: number;
+  max: number;
+}

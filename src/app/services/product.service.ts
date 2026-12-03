@@ -10,7 +10,8 @@ import {
   Paginated,
   ProductPayload,
   ProductFilters,
-  LikeState
+  LikeState,
+  PriceRange
 } from '../models';
 
 @Injectable({
@@ -37,6 +38,10 @@ export class ProductService  {
 
   getCities() : Observable<City[]>{
     return this.http.get<City[]>(`${this.baseUrl}/cities/`)
+  }
+
+  getPriceRange(): Observable<PriceRange> {
+    return this.http.get<PriceRange>(`${this.baseUrl}/price-range/`);
   }
   // --------- Writes ---------
   createProduct(payload : ProductPayload) : Observable<Product> {

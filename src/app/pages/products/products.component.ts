@@ -8,7 +8,7 @@ import { AuthService } from '../../services/auth.service';
 import { ProductCardComponent } from '../../product-card/product-card.component';
 import { FilterBarComponent } from './filter-bar/filter-bar.component';
 import { PAGE_SIZE, readFilters } from './product-query';
-import { toProductCard, type Category, type City, type ProductCard, type ProductFilters } from '../../models';
+import { toProductCard, type Category, type City, type PriceRange, type ProductCard, type ProductFilters } from '../../models';
 
 @Component({
   selector: 'app-products',
@@ -25,6 +25,7 @@ export class ProductsComponent {
 
   readonly categories = signal<Category[]>([]);
   readonly cities = signal<City[]>([]);
+  readonly priceRange = signal<PriceRange | null>(null);
   readonly products = signal<ProductCard[]>([]);
   readonly count = signal(0);
   readonly loading = signal(true);
@@ -45,6 +46,8 @@ export class ProductsComponent {
       .subscribe({ next: (c) => this.categories.set(c), error: () => this.categories.set([]) });
     this.productService.getCities().pipe(takeUntilDestroyed())
       .subscribe({ next: (c) => this.cities.set(c), error: () => this.cities.set([]) });
+    this.productService.getPriceRange().pipe(takeUntilDestroyed())
+      .subscribe({ next: (r) => this.priceRange.set(r), error: () => this.priceRange.set(null) });
 
     toObservable(computed(() => ({ filters: this.filters(), userId: this.userId() })))
       .pipe(
