@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
@@ -11,6 +11,10 @@ import { ConfirmService } from '../services/confirm.service';
   imports: [RouterLink],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'closeMenu()',
+  },
 })
 export class HeaderComponent {
   protected auth = inject(AuthService);
@@ -48,6 +52,32 @@ export class HeaderComponent {
 
   avatarUrl = computed(() => this.auth.currentUser()?.image || this.defaultAvatar);
 
+  /** "First Last", or the username if both are empty. */
+  fullName = computed(() => {
+    const user = this.auth.currentUser();
+    if (!user) return '';
+    return [user.first_name, user.last_name].filter(Boolean).join(' ') || user.username;
+  });
+
+  // ----- User menu -----
+  readonly menuOpen = signal(false);
+  private readonly userMenu = viewChild<ElementRef<HTMLElement>>('userMenu');
+
+  toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  /** A click anywhere outside the menu closes it. */
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.menuOpen()) return;
+    const menu = this.userMenu()?.nativeElement;
+    if (menu && !menu.contains(event.target as Node)) this.closeMenu();
+  }
+
   onAvatarError(event: Event) {
     const img = event.target as HTMLImageElement;
     if (!img.src.endsWith(this.defaultAvatar)) {
@@ -55,7 +85,8 @@ export class HeaderComponent {
     }
   }
 
-    async logout(): Promise<void> {
+  async logout(): Promise<void> {
+    this.closeMenu();
     const ok = await this.confirm.ask({
       title: 'تسجيل الخروج',
       message: 'هل تريد تسجيل الخروج من حسابك؟',

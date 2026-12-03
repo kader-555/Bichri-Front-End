@@ -29,17 +29,43 @@
     </a>
     <!-- Auth -->
     <div class="header-auth d-flex align-items-center gap-2">
-      @if (auth.isLoggedIn()) {
-        <a routerLink="/my-products" class="user-chip text-nowrap" [title]="displayName()">
-          <img class="user-avatar" [src]="avatarUrl()" (error)="onAvatarError($event)" alt="" />
-          <span class="user-name">{{ displayName() }}</span>
-        </a>
+      @if (auth.currentUser(); as user) {
+        <div class="user-menu" #userMenu>
+          <button type="button" class="user-chip text-nowrap" (click)="toggleMenu()"
+                  aria-haspopup="menu" [attr.aria-expanded]="menuOpen()" [title]="fullName()">
+            <img class="user-avatar" [src]="avatarUrl()" (error)="onAvatarError($event)" alt="" />
+            <span class="user-name">{{ displayName() }}</span>
+            <i class="bi bi-chevron-down user-chevron" [class.open]="menuOpen()" aria-hidden="true"></i>
+          </button>
 
-        <button type="button" class="logout-btn btn btn-light text-nowrap"
-                (click)="logout()" aria-label="تسجيل الخروج">
-          <span class="logout-text">خروج</span>
-          <i class="bi bi-box-arrow-left" aria-hidden="true"></i>
-        </button>
+          @if (menuOpen()) {
+            <div class="user-dropdown" role="menu">
+              <div class="dropdown-head">
+                <img class="dropdown-avatar" [src]="avatarUrl()" (error)="onAvatarError($event)" alt="" />
+                <div class="dropdown-who">
+                  <strong>{{ fullName() }}</strong>
+                  <span dir="ltr">&#64;{{ user.username }}</span>
+                </div>
+              </div>
+
+              <a routerLink="/my-products" role="menuitem" class="dropdown-link" (click)="closeMenu()">
+                <i class="bi bi-megaphone" aria-hidden="true"></i>
+                إعلاناتي
+              </a>
+              <a routerLink="/publish" role="menuitem" class="dropdown-link" (click)="closeMenu()">
+                <i class="bi bi-plus-circle" aria-hidden="true"></i>
+                أضف إعلان
+              </a>
+
+              <hr class="dropdown-sep" />
+
+              <button type="button" role="menuitem" class="dropdown-link logout-link" (click)="logout()">
+                <i class="bi bi-box-arrow-left" aria-hidden="true"></i>
+                تسجيل الخروج
+              </button>
+            </div>
+          }
+        </div>
       } @else {
         <button type="button" class="login-btn btn btn-light text-nowrap"
                 (click)="modal.open('login')" aria-label="تسجيل الدخول">
