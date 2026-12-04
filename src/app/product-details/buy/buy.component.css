@@ -1,21 +1,26 @@
 :host {
   display: block;
   min-width: 0;
+  position: sticky; /* stays in view while the page scrolls (large screens) */
+  top: 88px;
 }
 .buy-card {
   box-sizing: border-box;
   width: 100%;
   max-width: 340px;
-  min-height: 326px;
-  padding: 40px 39px 46px;
+  padding: 24px;
 
-  border-radius: 8px;
+  border: 1px solid var(--color-grey);
+  border-radius: 16px;
   background-color: var(--color-white);
+  box-shadow: 0 8px 24px rgba(16, 26, 44, 0.08);
   color: var(--color-black);
   font-family: var(--font-body);
 }
 .buy-pricing {
-  margin-bottom: 54px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-grey);
 }
 
 .current-price {
@@ -26,9 +31,9 @@
   margin: 0;
 }
 .price-amount {
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 700;
-  line-height: 50px;
+  line-height: 46px;
 }
 
 .price-currency {
@@ -54,30 +59,20 @@
   gap: 12px;
 
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   padding: 8px 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 12px;
 
   color: var(--color-black);
   font: inherit;
-  font-size: 20px;
+  font-size: 17px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .order-button {
   background-color: var(--color-accent1);
-}
-.contact-button {
-  background-color: var(--color-black);
-  color: var(--color-white);
-}
-.contact-button .bi {
-  font-size: 30px;
-  line-height: 1;
-}
-.bi-whatsapp {
-    color: var(--color-accent1);
 }
 
 .buy-button:focus-visible {
@@ -88,15 +83,6 @@
 .order-button:hover {
   background-color: var(--color-black);
   color: var(--color-accent1);
-}
-
-.contact-button:hover {
-  background-color: var(--color-accent1);
-  color: var(--color-black);
-}
-
-.contact-button:hover .bi-whatsapp {
-  color: var(--color-black);
 }
 
 @media (width < 1280px) {
@@ -123,7 +109,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: -30px 0 16px; /* sits closer to the price */
+  margin: 0 0 16px;
   color: var(--color-accent3);
   font-size: 14px;
   /* font-weight: ; */
@@ -189,4 +175,30 @@ a.buy-button {
   text-align: center;
   color: var(--color-red);
   font-size: 14px;
+}
+
+/* ----- Safety tip (buyers) ----- */
+.safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-semi-white);
+  color: #4b5563;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.safety-note .bi {
+  color: var(--color-accent3);
+  font-size: 16px;
+}
+
+/* One-column layout: not sticky */
+@media (width < 1280px) {
+  :host {
+    position: static;
+  }
 }

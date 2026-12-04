@@ -3,8 +3,9 @@
 }
 
 .product-details {
-  padding: 24px 20px;
-  background-color: var(--color-white);
+  padding: 24px 20px 48px;
+  background-color: var(--color-semi-white);
+  min-height: 70vh;
 }
 
 .product-details-inner {
@@ -20,12 +21,12 @@
 .product-details-body {
   display: grid;
   grid-template-columns:
-    minmax(0, 392px)
+    minmax(0, 460px)
     minmax(0, 1fr)
     340px;
 
   align-items: start;
-  gap: 22px;
+  gap: 20px;
 }
 
 .product-details-body > * {

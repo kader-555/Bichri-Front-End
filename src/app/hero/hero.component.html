@@ -4,16 +4,37 @@
       <img class="img-fluid" id="hero_illustration" src="/images/hero_illustration.png" alt="" />
     </div>
 
-    <div class="hero-content">
+    <div class="hero-content" (pointermove)="spotlight($event)">
+      <span class="trust-badge">
+        <span class="trust-pulse" aria-hidden="true"></span>
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        {{ hero_content.badge }}
+      </span>
+
       <h1 id="hero-title" class="heading-primary">
         بع واشتري بثقة مع <span class="highlighted-text">بيــــشري</span>
       </h1>
-      <p>{{ hero_content.description }}</p>
+
+      <p class="hero-description">{{ hero_content.description }}</p>
+
+      <div class="trust-card">
+        <i class="bi bi-shield-lock trust-card-icon" aria-hidden="true"></i>
+        <div>
+          <strong>{{ hero_content.trustTitle }}</strong>
+          <span>{{ hero_content.trustText }}</span>
+        </div>
+      </div>
 
       <div class="hero-content-btns">
-        <a href="/products" class="btn btn-light btn-discover"> تصفح المنتجات </a>
+        <a href="/products" class="btn btn-light btn-discover">
+          تصفح المنتجات
+          <i class="bi bi-arrow-left btn-arrow" aria-hidden="true"></i>
+        </a>
 
-        <a href="/publish" class="btn btn-primary btn-publish"> انشر منتجك </a>
+        <a href="/publish" class="btn btn-primary btn-publish">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          انشر منتجك
+        </a>
       </div>
     </div>
   </div>

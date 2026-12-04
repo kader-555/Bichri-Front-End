@@ -1,28 +1,34 @@
-<section class = "product-content" dir="rtl">
+<section class="product-content" dir="rtl">
+    <div class="info-row">
+        @if (product.is_available) {
+            <span class="chip chip-ok">
+                <span class="chip-dot" aria-hidden="true"></span>
+                متوفر
+            </span>
+        } @else {
+            <span class="chip chip-off">
+                <i class="bi bi-x-circle" aria-hidden="true"></i>
+                غير متوفر
+            </span>
+        }
+        @if (product.city; as city) {
+            <span class="chip">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                {{ city.name }}
+            </span>
+        }
+    </div>
+
     <h1 class="product-title">
         {{ product.title }}
     </h1>
-    <div class="product-content-body">
-        <user-profile [seller]="product.seller"></user-profile>
-        <div class="info-row">
-            @if (product.is_available) {
-            <span class="availability">
-                متوفر
-            </span>
-            }@else {
-                <span class="availability availability-unavailable">
-                    غير متوفر
-                </span>
-            }
-            @if (product.city; as city){
-                <span class="city">
-                    {{city.name}}
-                </span>
-        }
-        </div>
-        
+
+    <user-profile [seller]="product.seller"></user-profile>
+
+    <div class="description-block">
+        <h2 class="section-label">الوصف</h2>
         <p class="product-description">
-            {{ product.description}}
+            {{ product.description }}
         </p>
     </div>
 </section>

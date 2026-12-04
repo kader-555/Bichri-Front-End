@@ -1,30 +1,9 @@
-
 #hero_illustration {
   width: 432.5px;
   height: auto;
+  animation: float 6s ease-in-out infinite;
 }
-.btn-publish {
-  background-color: var(--color-accent3);
-  border: none;
-}
-.hero-content h1,
-.hero-content p {
-  margin: 0;
-}
-.btn-publish:hover {
-  background-color: var(--color-accent1);
-  color: var(--color-black);
-}
-.btn-discover:hover {
-  background-color: var(--color-accent1);
-}
-.hero-content-btns {
-  /* width: 100%; */
-  flex-wrap: wrap;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
+
 .hero-container {
   background-color: var(--color-white);
   padding-top: 0;
@@ -32,39 +11,248 @@
   align-items: center;
   gap: 24px;
 }
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  padding: 15px 20px;
-}
+
 .hero-visual {
   flex-shrink: 0;
 }
+
+/* ================= Content ================= */
+.hero-content {
+  position: relative;
+  isolation: isolate; /* keeps the glow behind the text */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.hero-content h1,
+.hero-content p {
+  margin: 0;
+}
+
+.hero-description {
+  max-width: 60ch;
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+/* ----- Cursor spotlight: a soft glow plus a dotted grid that only shows near the cursor ----- */
+.hero-content::before,
+.hero-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero-content::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent1) 24%, transparent),
+    transparent 70%
+  );
+}
+
+.hero-content::after {
+  background-image: radial-gradient(var(--color-accent3) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+  mask-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), #000, transparent);
+}
+
+@media (hover: hover) {
+  .hero-content:hover::before {
+    opacity: 1;
+  }
+  .hero-content:hover::after {
+    opacity: 0.35;
+  }
+}
+
+/* ----- Trust badge ----- */
+.trust-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--color-accent4);
+  color: var(--color-accent3);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trust-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-accent1) 60%, var(--color-black));
+  animation: pulse 2s ease-out infinite;
+}
+
+/* ----- Brand name: a marker that sweeps across ----- */
 .highlighted-text {
   color: var(--color-black);
-  background-color: var(--color-accent1);
   padding: 2px 8px;
   border-radius: 4px;
+  background: linear-gradient(var(--color-accent1), var(--color-accent1)) no-repeat right center / 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: marker 0.7s 0.5s ease forwards;
 }
+
+/* ----- Trust card: the key message ----- */
+.trust-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--color-accent3);
+  color: var(--color-white);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trust-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(49, 60, 107, 0.28);
+}
+
+.trust-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-accent1);
+  color: var(--color-black);
+  font-size: 22px;
+}
+
+.trust-card strong {
+  display: block;
+  font-size: 17px;
+}
+
+.trust-card span {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* ----- Buttons ----- */
+.hero-content-btns {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.hero-content-btns .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1.4rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-content-btns .btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.btn-discover:hover .btn-arrow {
+  transform: translateX(-5px);
+}
+
+.btn-publish {
+  background-color: var(--color-accent3);
+  border: none;
+}
+
+.btn-publish:hover {
+  background-color: var(--color-accent1);
+  color: var(--color-black);
+}
+
+.btn-discover:hover {
+  background-color: var(--color-accent1);
+}
+
+/* ================= Entrance: each block rises in turn ================= */
+.hero-content > * {
+  animation: rise 0.6s ease both;
+}
+.hero-content > :nth-child(2) { animation-delay: 0.08s; }
+.hero-content > :nth-child(3) { animation-delay: 0.16s; }
+.hero-content > :nth-child(4) { animation-delay: 0.24s; }
+.hero-content > :nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes marker {
+  to { background-size: 100% 100%; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 255, 171, 0.7); }
+  100% { box-shadow: 0 0 0 10px rgba(37, 255, 171, 0); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero_illustration,
+  .hero-content > *,
+  .trust-pulse {
+    animation: none;
+  }
+  .highlighted-text {
+    animation: none;
+    background-size: 100% 100%;
+  }
+  .hero-content-btns .btn,
+  .trust-card {
+    transition: none;
+  }
+}
+
+/* ================= Phones and tablets ================= */
 @media (max-width: 995px) {
   #hero_illustration {
     width: 100%;
     max-width: 300px;
     height: auto;
     margin-inline: auto;
+    display: block;
   }
   .hero-container {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
   }
-  #hero_illustration {
-    display: block;
-  }
   .hero-content {
     position: relative;
     margin-top: -16px;
+    padding: 20px 16px;
     background-color: var(--color-white);
     border-radius: 16px 16px 0 0;
   }

@@ -1,58 +1,91 @@
 :host {
-    display: block;
-    min-width: 0;
-}
-.product-images{
-    display: grid;
-    grid-template-columns : minmax(0,1fr) 58px;
-    align-items: start;
-    gap: 8px;
-
-    width: 100%;
-    max-width: 392px;
-    direction: ltr;
-}
-.main-image {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-.thumbnails-container{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-.thumbnail-image {
-    display: block;
-    width: 58px;
-    height: 58px;
-    object-fit: cover;
-    box-sizing: border-box;
-    border: 1px solid color-mix(
-    in srgb,
-    
-    var(--color-black) 20%,
-    transparent
-  );
-    border-radius: 8px;
-}
-.thumbnail-button {
   display: block;
-  width: 58px;
-  height: 58px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  background: var(--color-white);
+  border: 1px solid var(--color-grey);
+  border-radius: 16px;
+}
+
+.product-images {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  direction: ltr;
+}
+
+.main-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover; /* fills the frame edge to edge */
+  background: var(--color-semi-white);
+  border-radius: 12px;
+}
+
+/* Thumbnails: a row under the photo, scrolls sideways when there are many */
+.thumbnails-container {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+
+.thumbnail-button {
+  flex: 0 0 auto;
+  display: block;
+  width: 64px;
+  height: 64px;
   padding: 0;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s, transform 0.2s;
 }
+
+.thumbnail-button:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.thumbnail-image {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+
+.thumbnail-button.selected {
+  opacity: 1;
+}
+
 .thumbnail-button.selected .thumbnail-image {
-  border-color: var(--color-accent1);
+  border-color: var(--color-accent3);
 }
+
 .thumbnail-button:focus-visible {
   outline: 2px solid var(--color-accent2);
   outline-offset: 2px;
+}
+
+/* One-column layout: do not let the photo grow huge */
+@media (width < 1280px) {
+  .product-images {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+
+@media (width < 576px) {
+  :host {
+    padding: 8px;
+  }
 }
