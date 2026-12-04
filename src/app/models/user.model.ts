@@ -15,3 +15,9 @@ export interface User {
   ratings_given: Rating[];
   ratings_received: Rating[];
 }
+
+/** GET /accounts/users/<id>/: the public profile with its totals. */
+export interface SellerProfile extends User {
+  likes_received: number;
+  products_count: number;
+}

@@ -1,0 +1,158 @@
+<main class="seller-page" dir="rtl">
+  <div class="container">
+    @if (loading()) {
+      <div class="text-center py-5">
+        <span class="spinner-border" role="status"><span class="visually-hidden">{{ text.loading }}</span></span>
+      </div>
+    } @else if (notFound()) {
+      <div class="seller-card-plain text-center">
+        <p class="mb-3">{{ text.notFound }}</p>
+        <a routerLink="/" class="btn btn-accent">{{ text.backHome }}</a>
+      </div>
+    } @else if (loadError(); as message) {
+      <div class="alert alert-danger" role="alert">{{ message }}</div>
+    } @else if (seller(); as s) {
+      <div class="row g-4">
+        <!-- ===== Seller card (right in RTL) ===== -->
+        <aside class="col-lg-4">
+          <section class="profile-card seller-card" aria-labelledby="seller-name">
+            <img class="seller-img" [src]="s.image || defaultAvatar" (error)="onAvatarError($event)" alt="" />
+            <h1 id="seller-name" class="seller-name">{{ sellerName() }}</h1>
+            <p class="seller-username" dir="ltr">&#64;{{ s.username }}</p>
+            <p class="seller-since">
+              <i class="bi bi-calendar3" aria-hidden="true"></i>
+              {{ text.memberSince }} {{ joinDate }}
+            </p>
+
+            @if (reviewCount() > 0) {
+              <rating [rating]="averageRating()" [reviewCount]="reviewCount()"></rating>
+            } @else {
+              <p class="text-muted mb-0">{{ text.noRatings }}</p>
+            }
+
+            <ul class="seller-stats">
+              <li>
+                <img class="stat-icon" src="/icons/stat_products.png" alt="" />
+                <strong>{{ s.products_count }}</strong>
+                <span>{{ text.statProducts }}</span>
+              </li>
+              <li>
+                <img class="stat-icon" src="/icons/stat_likes.png" alt="" />
+                <strong>{{ s.likes_received }}</strong>
+                <span>{{ text.statLikes }}</span>
+              </li>
+              <li>
+                <img class="stat-icon" src="/icons/stat_rating.png" alt="" />
+                <strong>{{ reviewCount() ? averageRating().toFixed(1) : '—' }}</strong>
+                <span>{{ text.statRating }}</span>
+              </li>
+            </ul>
+          </section>
+        </aside>
+
+        <div class="col-lg-8">
+          <!-- ===== Seller products ===== -->
+          <section class="profile-card" aria-labelledby="products-title">
+            <h2 id="products-title" class="card-heading">
+              <i class="bi bi-bag" aria-hidden="true"></i>
+              {{ text.productsTitle }} ({{ s.products_count }})
+            </h2>
+
+            <label class="avail-switch" for="only-available">
+              <input id="only-available" type="checkbox" role="switch"
+                     [checked]="onlyAvailable()" (change)="toggleAvailable()" />
+              <span class="avail-track" aria-hidden="true"></span>
+              <span>{{ text.onlyAvailable }}</span>
+            </label>
+
+            <div class="row g-3">
+              @for (product of products(); track product.id) {
+                <div class="col-6 col-md-4">
+                  <product-card [product]="product"></product-card>
+                </div>
+              } @empty {
+                <p class="text-muted mb-0">{{ text.noProducts }}</p>
+              }
+            </div>
+          </section>
+
+          <!-- ===== Rate this seller ===== -->
+          @if (!isOwnProfile()) {
+            <section class="profile-card" aria-labelledby="rate-title">
+              <h2 id="rate-title" class="card-heading">
+                <i class="bi bi-star" aria-hidden="true"></i>
+                {{ text.rateTitle }}
+              </h2>
+
+              @if (myRating()) {
+                <p class="mb-0">
+                  <i class="bi bi-check-circle" aria-hidden="true"></i>
+                  {{ text.alreadyRated }}
+                </p>
+              } @else if (!isLoggedIn()) {
+                <p>{{ text.loginToRate }}</p>
+                <button type="button" class="btn btn-accent" (click)="openLogin()">{{ text.login }}</button>
+              } @else {
+                <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+                  <div class="star-input" role="radiogroup" [attr.aria-label]="text.starsLabel" (mouseleave)="hoverScore.set(0)">
+                    @for (n of stars; track n) {
+                      <button type="button" class="star-btn" role="radio"
+                              [attr.aria-label]="n + ' من 5'" [attr.aria-checked]="score() === n"
+                              (mouseenter)="hoverScore.set(n)" (click)="setScore(n)">
+                        <i class="bi" [class]="'bi ' + starClass(n, hoverScore() || score())" aria-hidden="true"></i>
+                      </button>
+                    }
+                  </div>
+
+                  <label class="field-label" for="comment">{{ text.commentLabel }}</label>
+                  <textarea id="comment" class="review-input" rows="3" formControlName="comment"></textarea>
+
+                  @if (formError()) {
+                    <div class="alert alert-danger py-2 mt-3 mb-0" role="alert">{{ formError() }}</div>
+                  }
+
+                  <button type="submit" class="btn btn-accent mt-3" [disabled]="saving()">
+                    @if (saving()) {
+                      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                      {{ text.sending }}
+                    } @else {
+                      <i class="bi bi-send" aria-hidden="true"></i>
+                      {{ text.submitRating }}
+                    }
+                  </button>
+                </form>
+              }
+            </section>
+          }
+
+          <!-- ===== Ratings and comments ===== -->
+          <section class="profile-card" aria-labelledby="reviews-title">
+            <h2 id="reviews-title" class="card-heading">
+              <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+              {{ text.reviewsTitle }} ({{ reviewCount() }})
+            </h2>
+
+            @for (review of reviews(); track review.id) {
+              <article class="review">
+                <div class="review-head">
+                  <strong>{{ review.reviewer_name }}</strong>
+                  <span class="review-stars" aria-hidden="true">
+                    @for (n of stars; track n) {
+                      <i class="bi" [class]="'bi ' + starClass(n, review.score)"></i>
+                    }
+                  </span>
+                  <time class="review-date" [attr.datetime]="review.created">{{ formatDate(review.created) }}</time>
+                </div>
+                @if (review.comment) {
+                  <p class="review-text">{{ review.comment }}</p>
+                }
+              </article>
+            } @empty {
+              <p class="text-muted mb-0">{{ text.noReviews }}</p>
+            }
+          </section>
+        </div>
+      </div>
+    }
+  </div>
+</main>

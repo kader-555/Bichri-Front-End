@@ -34,3 +34,14 @@
   font-weight: 700;
   line-height: 25px;
 }
+
+.seller-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.seller-link:hover .seller-name,
+.seller-link:focus-visible .seller-name {
+  text-decoration: underline;
+}

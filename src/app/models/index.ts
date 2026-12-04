@@ -5,7 +5,7 @@ export type { Product, ProductPayload, ProductFilters, LikeState, PriceRange } f
 export type { ProductCard } from './product-card.model';
 export type { ProductImage } from './product-image.model';
 export type { Rating } from './rating.model';
-export type { User } from './user.model';
+export type { User, SellerProfile } from './user.model';
 export type { Paginated } from './paginated.model';
 export type { LoginRequest, RegisterRequest, TokenPair, Me, MeUpdate, ChangePasswordRequest } from './auth.model';
 export { toProductCard } from './product-card.model';

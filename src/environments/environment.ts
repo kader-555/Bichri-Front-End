@@ -6,6 +6,8 @@
 //   2. angular.json -> both "allowedHosts" lists
 const host = globalThis.location?.hostname ?? '127.0.0.1';
 
+const isLocal = host === 'localhost' || /^\d+\.\d+\.\d+\.\d+$/.test(host);
+
 export const environment = {
-  apiUrl: `http://${host}:8000`,
+  apiUrl: isLocal ? `http://${host}:8000` : 'https://bichriproject.pythonanywhere.com',
 };

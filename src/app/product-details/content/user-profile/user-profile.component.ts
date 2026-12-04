@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { RatingComponent } from '../../../rating/rating.component';
 import { User } from '../../../models';
 interface SellerProfileExample {
@@ -9,7 +10,7 @@ interface SellerProfileExample {
 }
 @Component({
   selector: 'user-profile',
-  imports: [RatingComponent],
+  imports: [RatingComponent, RouterLink],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.css',
 })

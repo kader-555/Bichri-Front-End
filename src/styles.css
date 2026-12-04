@@ -120,3 +120,108 @@ body.auth-modal-open {
   background-color: var(--color-accent3);
   color: var(--color-white);
 }
+
+/* ================= Select (all <select> elements) ================= */
+select,
+.form-select {
+  /* Bootstrap's arrow, recoloured to --color-accent3 */
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23313c6b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  border: 1px solid var(--color-grey);
+  border-radius: 0.6rem;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:hover:not(:disabled),
+.form-select:hover:not(:disabled) {
+  border-color: var(--color-accent3);
+}
+
+select:focus,
+.form-select:focus {
+  border-color: var(--color-accent2);
+  box-shadow: 0 0 0 0.2rem rgba(85, 116, 255, 0.15);
+  outline: none;
+}
+
+select:disabled,
+.form-select:disabled {
+  background-color: var(--color-semi-white);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Open list, basic version (Firefox, Safari): the browser draws the popup. */
+select option {
+  padding: 0.5rem 0.75rem;
+  font-weight: 500;
+}
+
+select option:checked {
+  background-color: var(--color-accent4);
+  color: var(--color-black);
+}
+
+/* Open list, full version (Chrome and Edge 135+): a card we can style. */
+@supports (appearance: base-select) {
+  select,
+  .form-select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  .form-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    background-image: none; /* the built-in arrow below replaces it */
+  }
+
+  select::picker-icon {
+    color: var(--color-accent3);
+    transition: rotate 0.2s;
+  }
+
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select::picker(select) {
+    margin-block: 6px;
+    padding: 6px;
+    border: 1px solid var(--color-grey);
+    border-radius: 0.75rem;
+    background: var(--color-white);
+    box-shadow: 0 12px 32px rgba(16, 26, 44, 0.18);
+  }
+
+  select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  select option:hover,
+  select option:focus-visible {
+    background: var(--color-semi-white);
+    outline: none;
+  }
+
+  select option:checked {
+    background: var(--color-accent4);
+    color: var(--color-black);
+    font-weight: 700;
+  }
+
+  select option::checkmark {
+    color: var(--color-accent3);
+  }
+}

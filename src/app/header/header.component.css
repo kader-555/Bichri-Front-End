@@ -7,30 +7,62 @@
 .site-header {
   background-color: var(--color-accent1);
   margin: 0;
+  box-shadow: 0 2px 12px rgba(16, 26, 44, 0.12); /* separates it when sticky */
 }
 
 .container-fluid {
-  padding: 10px 27px;
+  min-height: 68px;
+  padding: 13px clamp(1rem, 3vw, 2rem);
+  gap: 1rem !important; /* replaces Bootstrap's gap-4 */
 }
 /* Logo */
 .header-logo {
   width: 116px;
   height: auto;
+  flex-shrink: 0;
 }
 
-/* Search */
+.publish-btn,
+.header-auth {
+  flex-shrink: 0; /* buttons never get squeezed */
+}
+
+/* Search: one white pill, the button sits inside it */
 .header-search {
-  height: 42px;
+  flex: 1 1 0;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto; /* centers the search in the free space */
+  height: 42px; /* matches the buttons */
+  padding: 4px;
+  gap: 0 !important;                 /* overrides Bootstrap's gap-2 */
+  background: var(--color-white);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(16, 26, 44, 0.12);
+  transition: box-shadow 0.15s;
+}
+
+.header-search:focus-within {
+  box-shadow: 0 0 0 3px var(--color-black);
 }
 
 #header-search {
-  background-color: rgb(255 255 255 / 47%);
+  flex: 1;
+  min-width: 0;
+  padding-inline: 1rem;
+  background: transparent;
   color: var(--color-black);
   border: none;
+  box-shadow: none;
+}
+
+#header-search:focus {
+  background: transparent;
+  box-shadow: none;
 }
 
 .header-search input::placeholder {
-  color: var(--color-black);
+  color: #6b7280;
   opacity: 1;
 }
 
@@ -38,13 +70,17 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: var(--color-white);
-  color: var(--color-black);
+  padding-inline: 1.1rem;
+  background-color: var(--color-black);
+  color: var(--color-accent1);
   border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .search-btn:hover {
-  background-color: var(--color-black);
+  background-color: var(--color-accent3);
   color: var(--color-white);
 }
 
@@ -246,6 +282,8 @@
   .header-search {
     order: 1;
     flex-basis: 100%;
+    max-width: none;
+    margin-inline: 0;
   }
 
     .header-auth {
