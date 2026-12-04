@@ -1,0 +1,145 @@
+@if (visible()) {
+  <section
+    class="promo-section"
+    role="region"
+    [attr.aria-roledescription]="text.roleCarousel"
+    aria-labelledby="promo-title"
+    [attr.aria-busy]="loading()"
+    (mouseenter)="setHovered(true)"
+    (mouseleave)="setHovered(false)"
+    (focusin)="onFocusIn()"
+    (focusout)="onFocusOut($event)"
+    (touchstart)="setTouching(true)"
+    (touchend)="setTouching(false)"
+    (touchcancel)="setTouching(false)"
+  >
+    <h2 id="promo-title" class="promo-title">{{ text.title }}</h2>
+
+    <div class="promo-viewport">
+      @if (loading()) {
+        <div class="slide skeleton" aria-hidden="true"></div>
+      } @else {
+        <!-- aria-live is "off" while moving by itself, "polite" when the user is in control. -->
+        <ul
+          #track
+          class="promo-track"
+          [attr.aria-live]="running() ? 'off' : 'polite'"
+          (scroll)="onScroll()"
+        >
+          @for (slide of slides(); track slide.key; let i = $index) {
+            <li
+              class="slide"
+              role="group"
+              [attr.aria-roledescription]="text.roleSlide"
+              [attr.aria-label]="slideLabel(i) + ': ' + (slide.kind === 'promo' ? sellerName(slide.promo) : text.brandLabel)"
+              [attr.inert]="i === current() ? null : ''"
+            >
+              @if (slide.kind === 'brand') {
+                <!-- Bichri slide (logged-out users): the safe-purchase message. -->
+                <div class="brand-slide">
+                  <div class="brand-content">
+                    <span class="brand-badge">
+                      <i class="bi bi-shield-check" aria-hidden="true"></i>
+                      {{ text.badge }}
+                    </span>
+                    <p class="brand-title">{{ text.trustTitle }}</p>
+                    <p class="brand-text">{{ text.trustText }}</p>
+                    <div class="brand-btns">
+                      <a routerLink="/products" class="btn btn-light brand-btn">
+                        {{ text.browse }}
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                      </a>
+                      <a routerLink="/publish" class="btn-accent brand-btn">
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                        {{ text.publish }}
+                      </a>
+                    </div>
+                  </div>
+                  <img class="brand-visual" src="/images/hero_illustration.png" alt="" />
+                </div>
+              } @else {
+                @let promo = slide.promo;
+                <picture>
+                  @if (promo.mobile_image) {
+                    <source media="(max-width: 767.98px)" [attr.srcset]="promo.mobile_image" />
+                  }
+                  <img
+                    class="slide-img"
+                    [src]="promo.image"
+                    [alt]="text.bannerAlt + ' ' + sellerName(promo)"
+                    [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                    [attr.fetchpriority]="i === 0 ? 'high' : null"
+                  />
+                </picture>
+
+                <span class="promoted-tag">
+                  <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+                  {{ text.promoted }}
+                </span>
+
+                <div class="slide-shade" aria-hidden="true"></div>
+
+                <div class="slide-bar">
+                  <a
+                    class="seller-chip"
+                    [routerLink]="['/seller', promo.seller.id]"
+                    [attr.aria-label]="text.sellerPage + ' ' + sellerName(promo)"
+                  >
+                    <img
+                      class="seller-avatar"
+                      [src]="promo.seller.image || defaultAvatar"
+                      alt=""
+                      (error)="onAvatarError($event)"
+                    />
+                    <span class="seller-name">{{ sellerName(promo) }}</span>
+                  </a>
+
+                  <a class="btn-accent slide-btn" [routerLink]="['/seller', promo.seller.id]">
+                    {{ promo.button_text }}
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                  </a>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+
+        @if (slides().length > 1) {
+          <!-- RTL: "previous" sits on the right (start), "next" on the left (end). -->
+          <button type="button" class="promo-arrow arrow-prev" [attr.aria-label]="text.prev" (click)="prev()">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="promo-arrow arrow-next" [attr.aria-label]="text.next" (click)="next()">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+        }
+      }
+    </div>
+
+    @if (!loading() && slides().length > 1) {
+      <div class="promo-controls">
+        <button
+          type="button"
+          class="play-btn"
+          [attr.aria-label]="autoplay() ? text.pause : text.play"
+          (click)="toggleAutoplay()"
+        >
+          <i class="bi" [class.bi-pause-fill]="autoplay()" [class.bi-play-fill]="!autoplay()" aria-hidden="true"></i>
+        </button>
+
+        <div class="dots">
+          @for (slide of slides(); track slide.key; let i = $index) {
+            <button
+              type="button"
+              class="dot"
+              [class.active]="i === current()"
+              [attr.aria-label]="text.goTo + ' ' + slideLabel(i)"
+              [attr.aria-current]="i === current() ? 'true' : null"
+              (click)="goTo(i)"
+            ></button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+}

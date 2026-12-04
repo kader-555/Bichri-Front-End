@@ -1,0 +1,422 @@
+:host {
+  display: block;
+}
+
+.promo-section {
+  --slide-ratio: 3 / 1;
+  --radius: 1rem;
+  background: var(--color-white);
+  padding: 1rem 1rem 0.5rem;
+}
+
+@media (max-width: 767.98px) {
+  .promo-section {
+    --slide-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 768px) {
+  .promo-section {
+    padding-inline: 1.5rem;
+  }
+}
+
+.promo-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+/* ================= Slides ================= */
+.promo-viewport {
+  position: relative;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 24px rgb(16 26 44 / 12%);
+}
+
+.promo-track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+}
+
+.promo-track::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* Every slide (and the skeleton) has the same box: the height is reserved before images load. */
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: var(--slide-ratio);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-accent3);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.slide picture,
+.slide-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Any image size fills the frame edge to edge (cropped, never letterboxed). */
+.slide-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ----- "مُروَّج" tag ----- */
+.promoted-tag {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(16 26 44 / 72%);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+/* ----- Dark gradient so the bottom bar stays readable on any image ----- */
+.slide-shade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 55%;
+  background: linear-gradient(to top, rgb(16 26 44 / 80%), rgb(16 26 44 / 0%));
+  pointer-events: none;
+}
+
+/* RTL: the first child (seller chip) sits on the right, the button on the left. */
+.slide-bar {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.seller-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-block: 0.25rem;
+  padding-inline: 0.25rem 0.85rem; /* avatar side (start) is tighter */
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 15%);
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease;
+}
+
+.seller-chip:hover {
+  background: rgb(255 255 255 / 28%);
+  color: var(--color-white);
+}
+
+.seller-avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-white);
+  background: var(--color-semi-white);
+}
+
+.seller-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 18ch;
+}
+
+.slide-btn {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+/* ================= Bichri slide ================= */
+.brand-slide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.5rem 2rem;
+  color: var(--color-white);
+  background:
+    radial-gradient(
+      420px circle at 15% 80%,
+      color-mix(in srgb, var(--color-accent1) 28%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(135deg, var(--color-accent3), var(--color-black));
+}
+
+.brand-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-accent4);
+  color: var(--color-accent3);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.brand-title {
+  margin: 0;
+  font-family: 'Thmanyah Serif Display', serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  line-height: 1.3;
+}
+
+.brand-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.brand-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1.1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-visual {
+  flex-shrink: 1;
+  min-width: 0;
+  height: 100%;
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 767.98px) {
+  .brand-slide {
+    padding: 1rem;
+  }
+  .brand-visual {
+    display: none;
+  }
+  .brand-content {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .brand-text {
+    display: none;
+  }
+  .brand-badge {
+    font-size: 0.75rem;
+  }
+  .brand-btn {
+    height: 38px;
+    padding: 0 0.85rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ================= Phones: compact bottom bar ================= */
+@media (max-width: 575.98px) {
+  .slide-bar {
+    inset-inline: 0.6rem;
+    bottom: 0.6rem;
+  }
+  .slide-btn {
+    height: 38px;
+    padding: 0 0.9rem;
+    font-size: 0.9rem;
+  }
+  .seller-avatar {
+    width: 30px;
+    height: 30px;
+  }
+  .seller-name {
+    max-width: 12ch;
+    font-size: 0.9rem;
+  }
+}
+
+/* ================= Arrows (desktop, mouse only) ================= */
+.promo-arrow {
+  position: absolute;
+  top: 50%;
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  color: var(--color-black);
+  box-shadow: 0 4px 12px rgb(16 26 44 / 20%);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.arrow-prev {
+  inset-inline-start: 0.75rem;
+}
+
+.arrow-next {
+  inset-inline-end: 0.75rem;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .promo-arrow {
+    display: grid;
+  }
+  .promo-viewport:hover .promo-arrow,
+  .promo-arrow:focus-visible {
+    opacity: 1;
+  }
+}
+
+.promo-arrow:hover {
+  background: var(--color-accent1);
+}
+
+/* ================= Dots + pause/play ================= */
+.promo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+/* 24px hit area around a small visible dot. */
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-grey);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.dot.active::before {
+  width: 22px;
+  background: var(--color-accent3);
+}
+
+.dot:hover:not(.active)::before {
+  background: var(--color-accent2);
+}
+
+.play-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-grey);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-accent3);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.play-btn:hover {
+  border-color: var(--color-accent3);
+  background: var(--color-accent4);
+}
+
+.dot:focus-visible,
+.play-btn:focus-visible,
+.promo-arrow:focus-visible,
+.seller-chip:focus-visible,
+.slide-btn:focus-visible,
+.brand-btn:focus-visible {
+  outline: 2px solid var(--color-accent1);
+  outline-offset: 2px;
+}
+
+/* ================= Loading skeleton ================= */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-semi-white) 25%,
+    var(--color-grey) 50%,
+    var(--color-semi-white) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .dot::before,
+  .promo-arrow,
+  .seller-chip { transition: none; }
+}

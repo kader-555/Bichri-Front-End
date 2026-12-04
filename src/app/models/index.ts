@@ -9,3 +9,4 @@ export type { User, SellerProfile } from './user.model';
 export type { Paginated } from './paginated.model';
 export type { LoginRequest, RegisterRequest, TokenPair, Me, MeUpdate, ChangePasswordRequest } from './auth.model';
 export { toProductCard } from './product-card.model';
+export type { Promotion, PromotionSeller } from './promotion.model';
