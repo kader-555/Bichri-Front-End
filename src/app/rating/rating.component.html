@@ -11,8 +11,6 @@
           ' من 5، عدد التقييمات ' + reviewCount
         "
         >
-        <bdi dir="ltr">
-            ({{reviewCount}})({{rating.toFixed(1)}})
-        </bdi>
+        <bdi dir="ltr">{{ rating.toFixed(1) }}</bdi> · <bdi dir="ltr">{{ reviewCount }}</bdi> تقييم
     </span>
 </div>

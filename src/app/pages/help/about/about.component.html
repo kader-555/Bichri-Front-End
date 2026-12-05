@@ -1,0 +1,38 @@
+<article class="help-article" aria-labelledby="about-title">
+  <header class="help-intro">
+    <h2 id="about-title">من نحن</h2>
+    <p>
+      بدأت بيشري بفكرة بسيطة: أن يكون البيع والشراء بين الناس أسهل وأوضح وأكثر تنظيمًا.
+      لذلك بنينا منصة تعرض فيها منتجك بالصور والتفاصيل في دقائق، ويجد فيها المشتري ما يحتاجه بسرعة.
+    </p>
+  </header>
+
+  <section aria-labelledby="about-values">
+    <h3 id="about-values" class="help-section-title">
+      <i class="bi bi-stars" aria-hidden="true"></i>
+      ما نؤمن به
+    </h3>
+    <ul class="help-cards">
+      @for (value of values; track value.title) {
+        <li class="help-card">
+          <span class="help-card-icon"><i class="bi {{ value.icon }}" aria-hidden="true"></i></span>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="about-questions">
+    <h3 id="about-questions" class="help-section-title">
+      <i class="bi bi-question-lg" aria-hidden="true"></i>
+      أسئلة عن بيشري
+    </h3>
+    <app-faq-list [items]="questions" />
+  </section>
+
+  <div class="help-callout">
+    <p>جاهز لتبدأ؟ تصفّح المنتجات المتاحة الآن.</p>
+    <a routerLink="/products" class="help-callout-btn">تصفّح المنتجات</a>
+  </div>
+</article>

@@ -1,0 +1,60 @@
+/* Extra look for the legal pages (on top of help-page.css). */
+.legal-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid #f3d27a;
+  border-radius: 0.75rem;
+  background: #fff8e1;
+  color: #6b5200;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: legal;
+}
+
+.legal-section {
+  counter-increment: legal;
+}
+
+.legal-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.legal-section h3::before {
+  content: counter(legal) '. ';
+  color: var(--color-accent3);
+}
+
+.legal-section p,
+.legal-section li {
+  color: #4b5563;
+  line-height: 1.9;
+}
+
+.legal-section p {
+  margin: 0;
+}
+
+.legal-section ul {
+  margin: 0.4rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.legal-updated {
+  margin: 0.5rem 0 0;
+  color: #6b7280;
+  font-size: 0.85rem;
+}

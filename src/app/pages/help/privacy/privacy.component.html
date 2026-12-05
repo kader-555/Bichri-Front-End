@@ -1,0 +1,33 @@
+<article class="help-article" aria-labelledby="privacy-title">
+  <header class="help-intro">
+    <h2 id="privacy-title">سياسة الخصوصية</h2>
+    <p>خصوصيتك مهمة لنا. توضّح هذه الصفحة ما البيانات التي نجمعها وكيف نستخدمها.</p>
+    <p class="legal-updated">آخر تحديث: <time [attr.datetime]="lastUpdated" dir="ltr">{{ lastUpdated }}</time></p>
+  </header>
+
+  <p class="legal-note">
+    <i class="bi bi-info-circle" aria-hidden="true"></i>
+    هذه نسخة أولية من سياسة الخصوصية وقد يتم تحديثها.
+  </p>
+
+  <ol class="legal-sections">
+    @for (section of sections; track section.title) {
+      <li class="legal-section">
+        <h3>{{ section.title }}</h3>
+        <p>{{ section.text }}</p>
+        @if (section.points) {
+          <ul>
+            @for (point of section.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ol>
+
+  <div class="help-callout">
+    <p>لديك سؤال عن بياناتك؟</p>
+    <a routerLink="/help/contact" class="help-callout-btn">تواصل معنا</a>
+  </div>
+</article>

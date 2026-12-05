@@ -1,0 +1,35 @@
+<article class="help-article" aria-labelledby="contact-title">
+  <header class="help-intro">
+    <h2 id="contact-title">تواصل معنا</h2>
+    <p>لديك سؤال أو اقتراح أو واجهت مشكلة؟ يسعدنا سماعك. قبل التواصل، قد تجد إجابتك في الأسئلة الشائعة.</p>
+  </header>
+
+  <section aria-labelledby="contact-channels">
+    <h3 id="contact-channels" class="help-section-title">
+      <i class="bi bi-headset" aria-hidden="true"></i>
+      وسائل التواصل
+    </h3>
+    <ul class="help-cards">
+      @for (channel of channels; track channel.title) {
+        <li class="help-card">
+          <span class="help-card-icon"><i class="bi {{ channel.icon }}" aria-hidden="true"></i></span>
+          <h3>{{ channel.title }}</h3>
+          <p>{{ channel.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="contact-questions">
+    <h3 id="contact-questions" class="help-section-title">
+      <i class="bi bi-question-lg" aria-hidden="true"></i>
+      قبل أن تراسلنا
+    </h3>
+    <app-faq-list [items]="questions" />
+  </section>
+
+  <div class="help-callout">
+    <p>ربما تجد إجابتك أسرع هنا.</p>
+    <a routerLink="/help/faq" class="help-callout-btn">الأسئلة الشائعة</a>
+  </div>
+</article>

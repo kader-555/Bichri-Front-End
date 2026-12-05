@@ -1,18 +1,18 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 /** Hero texts. Exported so the promo carousel's Bichri slide reuses the same wording. */
 export const HERO_TEXT = {
-  title: 'بع و اشتري بثقة مع بيــــشري',
-  badge: 'شراء آمن عبر بيشري',
+  badge: 'تعرّف على البائع قبل الشراء',
   description: `بيشري منصة تجمع البائعين والمشترين في مكان واحد، لتجعل البيع والشراء أسهل وأسرع وأكثر تنظيماً.
-اعرض منتجك بالصور والسعر والتفاصيل، أو ابحث عمّا تحتاجه وصفِّ النتائج حسب الفئة والسعر والمدينة، ثم قدّم طلبك مباشرة عبر المنصة.`,
-  trustTitle: 'اشترِ عبر بيشري، وأموالك في أمان',
-  trustText: 'تتم عملية الشراء بالكامل من خلال المنصة، دون الحاجة للتعامل المباشر مع البائع.',
+اعرض منتجك بالصور والسعر والتفاصيل، أو ابحث عمّا تحتاجه وصفِّ النتائج حسب الفئة والسعر والمدينة، ثم اطّلع على تقييمات البائع قبل أن تقرّر.`,
+  trustTitle: 'اعرف البائع قبل أن تشتري',
+  trustText: 'اطّلع على تقييمات البائع وتاريخ انضمامه وباقي إعلاناته، واتّبع نصائح الأمان في كل عملية.',
 } as const;
 
 @Component({
-  selector: 'hero',
-  imports: [],
+  selector: 'app-hero',
+  imports: [RouterLink],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.css',
 })

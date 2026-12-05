@@ -11,6 +11,7 @@ import { RatingComponent } from '../../rating/rating.component';
 import { ProductService } from '../../services/product.service';
 import { ProductCardComponent } from '../../product-card/product-card.component';
 import { toProductCard, type ProductCard, type Rating, type SellerProfile } from '../../models';
+import { parseApiDate } from '../../shared/date';
 
 /** UI texts (kept together so they are easy to extract for translation later). */
 const TEXT = {
@@ -175,6 +176,37 @@ export class SellerComponent {
       });
   }
 
+  /**
+   * Arrow keys on the star picker (radio group, roving tabindex).
+   * The page is RTL, so Left moves to the next (higher) star, like Up.
+   */
+  onStarKeydown(event: KeyboardEvent): void {
+    const current = this.score(); // 0 = nothing picked yet: any arrow picks 1 star
+    let next: number;
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        next = Math.min(current + 1, this.stars.length);
+        break;
+      case 'ArrowRight':
+      case 'ArrowDown':
+        next = Math.max(current - 1, 1);
+        break;
+      case 'Home':
+        next = 1;
+        break;
+      case 'End':
+        next = this.stars.length;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    this.setScore(next);
+    const group = (event.currentTarget as HTMLElement).parentElement;
+    group?.querySelectorAll<HTMLElement>('.star-btn')[next - 1]?.focus();
+  }
+
   setScore(value: number): void {
     this.score.set(value);
     this.formError.set(null);
@@ -220,7 +252,7 @@ export class SellerComponent {
 
   formatDate(value: string): string {
     return new Intl.DateTimeFormat('ar-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })
-      .format(new Date(value));
+      .format(parseApiDate(value));
   }
 
   get joinDate(): string {

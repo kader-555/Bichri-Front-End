@@ -1,7 +1,7 @@
 @if (confirm.options(); as opt) {
   <div class="confirm-backdrop" (click)="onBackdropClick($event)">
-    <div class="confirm-dialog" dir="rtl" role="alertdialog" aria-modal="true"
-         aria-labelledby="confirm-title">
+    <div #dialog class="confirm-dialog" dir="rtl" role="alertdialog" aria-modal="true"
+         aria-labelledby="confirm-title" (keydown)="onKeydown($event, dialog)">
       @if (opt.icon) {
         <div class="confirm-icon" [class.danger]="opt.danger">
           <i [class]="'bi bi-' + opt.icon" aria-hidden="true"></i>

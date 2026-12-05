@@ -12,6 +12,9 @@
     @if (generalError()) {
       <div class="alert alert-danger" role="alert">{{ generalError() }}</div>
     }
+    @if (imageWarning()) {
+      <div class="alert alert-warning" role="alert">{{ imageWarning() }}</div>
+    }
         @if (loadingProduct()) {
       <div class="page-loading">
         <span class="spinner-border" role="status"><span class="visually-hidden">جارٍ التحميل</span></span>

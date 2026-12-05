@@ -1,8 +1,8 @@
 @if (hasPromotions() !== false) {
-  <promo-carousel (loaded)="hasPromotions.set($event > 0)"></promo-carousel>
+  <app-promo-carousel (loaded)="hasPromotions.set($event > 0)"></app-promo-carousel>
 } @else {
-  <hero></hero>
+  <app-hero></app-hero>
 }
-<category></category>
-<product-list></product-list>
-<closing-section></closing-section>
+<app-category></app-category>
+<app-product-list></app-product-list>
+<app-closing-section></app-closing-section>

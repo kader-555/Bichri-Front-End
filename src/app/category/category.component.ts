@@ -25,7 +25,7 @@ const TEXT = {
 const SKELETON_COUNT = 8;
 
 @Component({
-  selector: 'category',
+  selector: 'app-category',
   imports: [RouterLink],
   templateUrl: './category.component.html',
   styleUrl: './category.component.css',

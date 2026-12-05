@@ -1,5 +1,6 @@
 
 import type { Product } from './product.model';
+import { coverImage } from './product-image.model';
 
 
 export interface ProductCard {
@@ -18,7 +19,7 @@ export function toProductCard(product: Product): ProductCard {
     id: product.id,
     title: product.title,
     price: Number(product.price),
-    imgSrc: product.images[0]?.image ?? '',
+    imgSrc: coverImage(product.images)?.image ?? '',
     nbLikes: product.likes_count,
     isLiked: product.is_liked,
     sellerId: product.seller.id,

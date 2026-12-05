@@ -1,0 +1,21 @@
+<article class="help-article" aria-labelledby="faq-title">
+  <header class="help-intro">
+    <h2 id="faq-title">الأسئلة الشائعة</h2>
+    <p>جمعنا هنا أكثر الأسئلة التي تصلنا. اضغط على السؤال لعرض الإجابة.</p>
+  </header>
+
+  @for (group of groups; track group.id) {
+    <section [attr.aria-labelledby]="group.id">
+      <h3 [id]="group.id" class="help-section-title">
+        <i class="bi {{ group.icon }}" aria-hidden="true"></i>
+        {{ group.title }}
+      </h3>
+      <app-faq-list [items]="group.items" />
+    </section>
+  }
+
+  <div class="help-callout">
+    <p>لم تجد إجابة سؤالك؟</p>
+    <a routerLink="/help/contact" class="help-callout-btn">تواصل معنا</a>
+  </div>
+</article>

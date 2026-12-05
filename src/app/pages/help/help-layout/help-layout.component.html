@@ -1,0 +1,68 @@
+<div class="help-page" dir="rtl">
+  <section class="help-banner" aria-labelledby="help-title">
+    <div class="container">
+      <span class="help-badge">
+        <i class="bi bi-life-preserver" aria-hidden="true"></i>
+        مركز المساعدة
+      </span>
+      <h1 id="help-title" class="help-title">
+        كيف يمكننا <span class="help-highlight">مساعدتك؟</span>
+      </h1>
+      <p class="help-subtitle">
+        كل ما تحتاج معرفته عن بيشري: من نحن، كيف تبيع وتشتري، وأجوبة لأكثر الأسئلة شيوعًا.
+      </p>
+    </div>
+  </section>
+
+  <div class="container help-body">
+    <div class="row g-4">
+      <aside class="col-12 col-lg-4 col-xl-3">
+        <nav class="help-nav" aria-label="أقسام مركز المساعدة">
+          <ul class="help-nav-list">
+            @for (page of pages; track page.path) {
+              <li>
+                <a
+                  class="help-nav-link"
+                  [routerLink]="page.path"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                >
+                  <i class="bi {{ page.icon }} help-nav-icon" aria-hidden="true"></i>
+                  <span class="help-nav-text">
+                    <strong>{{ page.label }}</strong>
+                    <small>{{ page.description }}</small>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+          <p class="help-nav-group" aria-hidden="true">قانوني</p>
+          <ul class="help-nav-list help-nav-legal">
+            @for (page of legalPages; track page.path) {
+              <li>
+                <a
+                  class="help-nav-link"
+                  [routerLink]="page.path"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                >
+                  <i class="bi {{ page.icon }} help-nav-icon" aria-hidden="true"></i>
+                  <span class="help-nav-text">
+                    <strong>{{ page.label }}</strong>
+                    <small>{{ page.description }}</small>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="col-12 col-lg-8 col-xl-9">
+        <div class="help-content">
+          <router-outlet />
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

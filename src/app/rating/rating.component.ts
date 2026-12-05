@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 @Component({
-  selector: 'rating',
+  selector: 'app-rating',
   imports: [],
   templateUrl: './rating.component.html',
   styleUrl: './rating.component.css',

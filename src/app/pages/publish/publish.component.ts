@@ -8,6 +8,7 @@ import { Observable, catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { ProductService } from '../../services/product.service';
 import { AuthService } from '../../services/auth.service';
 import type { Category, City, Product, ProductPayload } from '../../models';
+import { toFieldErrors } from '../../shared/http-errors';
 
 /** An image already on the server, or a new file picked by the user. */
 type ImageItem =
@@ -58,6 +59,8 @@ export class PublishComponent implements OnDestroy {
   dragging = signal(false);
   submitting = signal(false);
   generalError = signal<string | null>(null);
+  /** Product saved, but some image requests failed (shown on the edit page). */
+  imageWarning = signal<string | null>(null);
   loadingProduct = signal(this.isEdit);
   loadFailed = signal(false);
 
@@ -115,6 +118,10 @@ export class PublishComponent implements OnDestroy {
       });
 
     if (this.editId) this.loadProduct(this.editId);
+
+    // Arriving from /publish after a partial image failure (see submit()).
+    const failed = this.router.currentNavigation()?.extras.state?.['imageFailures'];
+    if (typeof failed === 'number' && failed > 0) this.imageWarning.set(imageWarningText(failed));
   }
 
   // ---------- Edit mode: load the product ----------
@@ -228,6 +235,7 @@ export class PublishComponent implements OnDestroy {
 
     this.submitting.set(true);
     this.generalError.set(null);
+    this.imageWarning.set(null);
 
     const v = this.form.getRawValue();
     const payload: ProductPayload = {
@@ -243,8 +251,23 @@ export class PublishComponent implements OnDestroy {
 
     save$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: ({ id, failed }) => {
-        if (failed) console.warn(`${failed} image request(s) failed`);
-        this.router.navigate(['/product', id]);
+        if (!failed) {
+          this.router.navigate(['/product', id]);
+          return;
+        }
+        // Saved, but some images failed: keep the user on the edit form with a warning.
+        if (this.isEdit) {
+          this.submitting.set(false);
+          this.removedImageIds = [];
+          this.imageWarning.set(imageWarningText(failed));
+          this.loadingProduct.set(true);
+          this.loadProduct(id); // the server state is the truth now
+        } else {
+          this.router.navigate(['/product', id, 'edit'], {
+            replaceUrl: true,
+            state: { imageFailures: failed },
+          });
+        }
       },
       error: (err: HttpErrorResponse) => {
         this.submitting.set(false);
@@ -320,7 +343,11 @@ export class PublishComponent implements OnDestroy {
     if (err.status === 0) return 'تعذّر الاتصال بالخادم، تحقق من الاتصال';
     if (err.status === 401) return 'انتهت الجلسة، سجّل الدخول مجددًا';
     if (err.status === 403) return 'لا يمكنك تعديل هذا الإعلان';
-    if (err.status === 400) return 'تحقق من البيانات المدخلة';
+    if (err.status === 400) {
+      // First DRF field message, e.g. {"price": ["..."]}; generic text as fallback.
+      const first = Object.values(toFieldErrors(err))[0];
+      return first ?? 'تحقق من البيانات المدخلة';
+    }
     return 'حدث خطأ، حاول مرة أخرى';
   }
 
@@ -328,4 +355,9 @@ export class PublishComponent implements OnDestroy {
     const c = this.form.controls[name];
     return c.invalid && c.touched;
   }
+}
+
+/** Warning shown when the product was saved but some image requests failed. */
+function imageWarningText(failed: number): string {
+  return `تم حفظ الإعلان، لكن فشل رفع ${failed} صورة. يمكنك إعادة المحاولة من صفحة التعديل.`;
 }

@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import type { ProductCard } from '../models';
 
 @Component({
-  selector: 'product-card',
+  selector: 'app-product-card',
   imports: [LikeComponent, RouterLink],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.css',

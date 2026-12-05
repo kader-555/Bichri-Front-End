@@ -3,6 +3,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 import { ConfirmService } from '../../services/confirm.service';
+import { type FieldErrors, toFieldErrors } from '../../shared/http-errors';
+import { parseApiDate } from '../../shared/date';
 
 /** UI texts (kept together so they are easy to extract for translation later). */
 const TEXT = {
@@ -58,7 +60,6 @@ const AVATAR_MAX_SIZE = 3 * 1024 * 1024; // 3 MB, same as the backend
 const PHONE_PATTERN = /^\d{8}$/;
 
 /** Field errors from DRF: { field: ["message", ...] } → { field: "message" }. */
-type FieldErrors = Record<string, string>;
 type InfoField = 'first_name' | 'last_name' | 'email' | 'phone_number' | 'whatsapp_number';
 type PasswordField = 'old_password' | 'new_password' | 'confirm';
 
@@ -130,7 +131,7 @@ export class ProfileComponent {
     const joined = this.user()?.date_joined;
     if (!joined) return '—';
     return new Intl.DateTimeFormat('ar-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })
-      .format(new Date(joined));
+      .format(parseApiDate(joined));
   });
 
   constructor() {
@@ -336,17 +337,6 @@ export class ProfileComponent {
       },
     });
   }
-}
-
-/** DRF 400 body → first message of each field. */
-function toFieldErrors(err: HttpErrorResponse): FieldErrors {
-  if (err.status !== 400 || !err.error || typeof err.error !== 'object') return {};
-  const result: FieldErrors = {};
-  for (const [field, value] of Object.entries(err.error as Record<string, unknown>)) {
-    const message = Array.isArray(value) ? value[0] : value;
-    if (typeof message === 'string') result[field] = message;
-  }
-  return result;
 }
 
 /** General message for errors that are not tied to a field. Null for field errors. */

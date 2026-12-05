@@ -1,8 +1,27 @@
-<div class="product-list row g-3">
-    @for(product of products(); track product.id){
-        <div class="col-6 col-md-4 col-lg-2">
-            <product-card [product]="product" ></product-card> 
-        </div>
-    }
-</div>
+@if (loadFailed()) {
+    <div class="product-list-error" role="alert">
+        <span>
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            تعذّر تحميل المنتجات
+        </span>
+        <button type="button" class="btn btn-sm retry-btn" (click)="load()">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+            إعادة المحاولة
+        </button>
+    </div>
+} @else {
+    <div class="product-list row g-3">
+        @for(product of products(); track product.id){
+            <div class="col-6 col-md-4 col-lg-2">
+                <app-product-card [product]="product" ></app-product-card> 
+            </div>
+        }
+    </div>
+}
 
+<div class="product-list-footer">
+    <a routerLink="/products" class="see-all">
+        عرض كل المنتجات
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+    </a>
+</div>

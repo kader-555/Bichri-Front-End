@@ -1,0 +1,173 @@
+/* Shared look of the help center pages (about, how it works, FAQ, safety, contact). */
+:host {
+  display: block;
+}
+
+.help-article {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.help-intro h2 {
+  margin: 0 0 0.5rem;
+  font-family: 'Thmanyah Serif Display', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.help-intro p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.9;
+}
+
+.help-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.help-section-title i {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-accent4);
+  color: var(--color-accent3);
+  font-size: 1rem;
+}
+
+/* Grid of small cards (values, tips, channels) */
+.help-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help-card {
+  height: 100%;
+  padding: 1.25rem;
+  background: var(--color-semi-white);
+  border: 1px solid var(--color-grey);
+  border-radius: 1rem;
+}
+
+.help-card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--color-accent3);
+  color: var(--color-accent1);
+  font-size: 1.2rem;
+}
+
+.help-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.help-card p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* Numbered steps */
+.help-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.help-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  counter-increment: step;
+}
+
+.help-step::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--color-accent1);
+  color: var(--color-black);
+  font-weight: 700;
+}
+
+.help-step h3 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.help-step p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+/* Highlighted callout at the end of a page */
+.help-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-black);
+  color: var(--color-semi-white);
+  border-radius: 1rem;
+}
+
+.help-callout p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.help-callout-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent1);
+  color: var(--color-black);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help-callout-btn:hover {
+  background: var(--color-accent4);
+  color: var(--color-black);
+}
+
+.help-callout-btn:focus-visible {
+  outline: 2px solid var(--color-accent1);
+  outline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+  .help-intro h2 {
+    font-size: 1.5rem;
+  }
+}

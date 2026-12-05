@@ -63,7 +63,7 @@
     transform 180ms ease,
     box-shadow 180ms ease;
 }
-.product-card like {
+.product-card app-like {
   position: relative;
   z-index: 2;
 }

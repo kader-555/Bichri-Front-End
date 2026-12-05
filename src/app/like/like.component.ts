@@ -5,7 +5,7 @@ import { AuthModalService } from '../services/auth-modal.service';
 import type { ProductCard } from '../models';
 
 @Component({
-  selector: 'like',
+  selector: 'app-like',
   templateUrl: './like.component.html',
   styleUrl: './like.component.css',
 })

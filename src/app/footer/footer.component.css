@@ -39,6 +39,17 @@
   text-decoration: none;
 }
 
+/* Action links (login / register) are buttons that look like the other links */
+button.footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  line-height: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
 .footer-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;

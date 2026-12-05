@@ -7,6 +7,7 @@ import {
   signal
   } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Title } from '@angular/platform-browser';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
@@ -55,6 +56,7 @@ export class ProductDetailsComponent implements OnInit{
   readonly ownerError = signal('');
 
   private readonly destroyRef = inject(DestroyRef);
+  private readonly title = inject(Title);
 
   constructor(
     private readonly route : ActivatedRoute,
@@ -98,8 +100,19 @@ export class ProductDetailsComponent implements OnInit{
           }),
           takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((product) => this.product.set(product));
+      .subscribe((product) => {
+        this.product.set(product);
+        this.updateTitle(product);
+      });
   }
+
+  /** "<product title> | Bichri", or a fallback when the product could not be shown. */
+  private updateTitle(product: Product | null): void {
+    if (product) this.title.setTitle(`${product.title} | Bichri`);
+    else if (this.notFound()) this.title.setTitle('المنتج غير موجود | Bichri');
+    else this.title.setTitle('Bichri');
+  }
+
     onToggleAvailability(): void {
     const product = this.product();
     if (!product) return;

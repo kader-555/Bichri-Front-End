@@ -1,12 +1,9 @@
 import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import type { Category } from '../../models';
-interface CategoryPathExample {
-  parent : string ; 
-  current : string ; 
-}
 @Component({
-  selector: 'category-path',
-  imports: [],
+  selector: 'app-category-path',
+  imports: [RouterLink],
   templateUrl: './category-path.component.html',
   styleUrl: './category-path.component.css',
 })

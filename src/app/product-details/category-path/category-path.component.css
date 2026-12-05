@@ -59,3 +59,20 @@
   font-size: 10px;
   flex-shrink: 0;
 }
+
+/* Crumbs are links to the filtered product list; they keep the text look */
+.category-path-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.category-path-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.category-path-link:focus-visible {
+  outline: 2px solid var(--color-accent2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

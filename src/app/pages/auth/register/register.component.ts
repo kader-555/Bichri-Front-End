@@ -66,7 +66,10 @@ export class RegisterComponent {
       for (const [field, messages] of Object.entries(err.error)){
         const text = Array.isArray(messages) ? messages.join(' ') : String(messages);
         const control = this.form.get(field);
-        if (control) control.setErrors({ server : text });
+        if (control) {
+          control.markAsTouched();
+          control.setErrors({ server : text });
+        }
         else this.generalError.set(text)
       }
     } else {

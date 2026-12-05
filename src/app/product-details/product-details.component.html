@@ -17,10 +17,10 @@
     <p role="alert">{{ errorMessage() }}</p>
   }@else if(product() ; as currentProduct){
     <div class="product-details-inner">
-    <category-path
+    <app-category-path
       [category]="currentProduct.category"
       [categories]="categories()"
-    ></category-path>
+    ></app-category-path>
 
     <div class="product-details-body">
       <app-images

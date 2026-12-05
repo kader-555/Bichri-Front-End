@@ -1,6 +1,7 @@
 @if (modal.mode(); as mode) {
   <div class="auth-backdrop" (click)="onBackdropClick($event)">
-    <div class="auth-dialog" dir="rtl" role="dialog" aria-modal="true">
+    <div #dialog class="auth-dialog" dir="rtl" role="dialog" aria-modal="true"
+         aria-labelledby="auth-title" (keydown)="onKeydown($event, dialog)">
       <button type="button" class="btn-close btn-close-white auth-close" aria-label="إغلاق"
               (click)="modal.close()"></button>
 

@@ -51,7 +51,7 @@ const DEFAULT_AVATAR = '/images/avatar.png';
 type Slide = { kind: 'brand'; key: string } | { kind: 'promo'; key: string; promo: Promotion };
 
 @Component({
-  selector: 'promo-carousel',
+  selector: 'app-promo-carousel',
   imports: [RouterLink],
   templateUrl: './promo-carousel.component.html',
   styleUrl: './promo-carousel.component.css',

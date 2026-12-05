@@ -1,0 +1,53 @@
+<article class="help-article" aria-labelledby="how-title">
+  <header class="help-intro">
+    <h2 id="how-title">كيف تعمل المنصة</h2>
+    <p>سواء كنت بائعًا أو مشتريًا، الخطوات بسيطة. إليك الطريق من البداية حتى النهاية.</p>
+  </header>
+
+  <section aria-labelledby="how-seller">
+    <h3 id="how-seller" class="help-section-title">
+      <i class="bi bi-shop" aria-hidden="true"></i>
+      للبائع
+    </h3>
+    <ol class="help-steps">
+      @for (step of sellerSteps; track step.title) {
+        <li class="help-step">
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="how-buyer">
+    <h3 id="how-buyer" class="help-section-title">
+      <i class="bi bi-bag" aria-hidden="true"></i>
+      للمشتري
+    </h3>
+    <ol class="help-steps">
+      @for (step of buyerSteps; track step.title) {
+        <li class="help-step">
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="how-questions">
+    <h3 id="how-questions" class="help-section-title">
+      <i class="bi bi-question-lg" aria-hidden="true"></i>
+      أسئلة حول الاستخدام
+    </h3>
+    <app-faq-list [items]="questions" />
+  </section>
+
+  <div class="help-callout">
+    <p>لديك منتج لا تحتاجه؟ انشره الآن في دقائق.</p>
+    <a routerLink="/publish" class="help-callout-btn">انشر منتجك</a>
+  </div>
+</article>

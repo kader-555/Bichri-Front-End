@@ -6,6 +6,8 @@ import { Subscription, forkJoin, map } from 'rxjs';
 import { ProductService } from '../../services/product.service';
 import { AuthService } from '../../services/auth.service';
 import type { Paginated, Product, ProductFilters } from '../../models';
+import { coverImage } from '../../models';
+import { parseApiDate } from '../../shared/date';
 
 type Tab = 'all' | 'available' | 'sold';
 type TabCounts = Record<Tab, number>;
@@ -242,8 +244,7 @@ export class MyProductsComponent {
   // ---------- Template helpers ----------
 
   coverOf(product: Product): string {
-    const sorted = [...product.images].sort((a, b) => a.position - b.position);
-    return sorted[0]?.image ?? this.placeholderImage;
+    return coverImage(product.images)?.image ?? this.placeholderImage;
   }
 
   onImageError(event: Event, fallback: string): void {
@@ -256,12 +257,12 @@ export class MyProductsComponent {
 
 /** 1200 → "1.2K", 32000 → "32K". */
 function compactNumber(n: number): string {
-  return new Intl.NumberFormat('en', { notation: 'compact' }).format(n);
+  return new Intl.NumberFormat('ar-u-nu-latn', { notation: 'compact' }).format(n);
 }
 
 /** "2026-01-15" → "شهرين", "عام", "عامين", "3 أعوام"... */
 function memberSinceLabel(dateJoined: string): string {
-  const days = (Date.now() - new Date(dateJoined).getTime()) / 86_400_000;
+  const days = (Date.now() - parseApiDate(dateJoined).getTime()) / 86_400_000;
   const months = Math.floor(days / 30.44);
 
   if (months < 1) return 'أقل من شهر';

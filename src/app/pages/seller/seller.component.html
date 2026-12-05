@@ -25,7 +25,7 @@
             </p>
 
             @if (reviewCount() > 0) {
-              <rating [rating]="averageRating()" [reviewCount]="reviewCount()"></rating>
+              <app-rating [rating]="averageRating()" [reviewCount]="reviewCount()"></app-rating>
             } @else {
               <p class="text-muted mb-0">{{ text.noRatings }}</p>
             }
@@ -68,7 +68,7 @@
             <div class="row g-3">
               @for (product of products(); track product.id) {
                 <div class="col-6 col-md-4">
-                  <product-card [product]="product"></product-card>
+                  <app-product-card [product]="product"></app-product-card>
                 </div>
               } @empty {
                 <p class="text-muted mb-0">{{ text.noProducts }}</p>
@@ -98,7 +98,9 @@
                     @for (n of stars; track n) {
                       <button type="button" class="star-btn" role="radio"
                               [attr.aria-label]="n + ' من 5'" [attr.aria-checked]="score() === n"
-                              (mouseenter)="hoverScore.set(n)" (click)="setScore(n)">
+                              [attr.tabindex]="(score() || 1) === n ? 0 : -1"
+                              (mouseenter)="hoverScore.set(n)" (click)="setScore(n)"
+                              (keydown)="onStarKeydown($event)">
                         <i class="bi" [class]="'bi ' + starClass(n, hoverScore() || score())" aria-hidden="true"></i>
                       </button>
                     }

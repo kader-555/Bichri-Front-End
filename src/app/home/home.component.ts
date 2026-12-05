@@ -5,7 +5,7 @@ import { ProductListComponent } from '../product-list/product-list.component';
 import { ClosingSectionComponent } from '../closing-section/closing-section.component';
 import { PromoCarouselComponent } from '../promo-carousel/promo-carousel.component';
 @Component({
-  selector: 'home',
+  selector: 'app-home',
   imports: [HeroComponent,CategoryComponent,ProductListComponent,ClosingSectionComponent,PromoCarouselComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',

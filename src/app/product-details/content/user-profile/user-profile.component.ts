@@ -2,14 +2,8 @@ import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RatingComponent } from '../../../rating/rating.component';
 import { User } from '../../../models';
-interface SellerProfileExample {
-  name : string;
-  rating : number; 
-  reviewCount : number;
-  avatar : string;
-}
 @Component({
-  selector: 'user-profile',
+  selector: 'app-user-profile',
   imports: [RatingComponent, RouterLink],
   templateUrl: './user-profile.component.html',
   styleUrl: './user-profile.component.css',

@@ -53,6 +53,7 @@
   border: none;
   border-radius: 8px;
   color: var(--color-black);
+  text-decoration: none;
 }
 
 .closing-browse {
@@ -66,6 +67,7 @@
 .closing-browse:hover,
 .closing-sell:hover {
   background-color: var(--color-accent4);
+  color: var(--color-black);
 }
 
 .closing-visual {

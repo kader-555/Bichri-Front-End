@@ -1,0 +1,46 @@
+<article class="help-article" aria-labelledby="safety-title">
+  <header class="help-intro">
+    <h2 id="safety-title">نصائح للبيع والشراء بأمان</h2>
+    <p>القليل من الحذر يصنع فرقًا كبيرًا. اتّبع هذه النصائح لتكون تجربتك على بيشري آمنة ومريحة.</p>
+  </header>
+
+  <section aria-labelledby="safety-buyers">
+    <h3 id="safety-buyers" class="help-section-title">
+      <i class="bi bi-bag" aria-hidden="true"></i>
+      للمشتري
+    </h3>
+    <ul class="help-cards">
+      @for (tip of buyerTips; track tip.title) {
+        <li class="help-card">
+          <span class="help-card-icon"><i class="bi {{ tip.icon }}" aria-hidden="true"></i></span>
+          <h3>{{ tip.title }}</h3>
+          <p>{{ tip.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="safety-sellers">
+    <h3 id="safety-sellers" class="help-section-title">
+      <i class="bi bi-shop" aria-hidden="true"></i>
+      للبائع
+    </h3>
+    <ul class="help-cards">
+      @for (tip of sellerTips; track tip.title) {
+        <li class="help-card">
+          <span class="help-card-icon"><i class="bi {{ tip.icon }}" aria-hidden="true"></i></span>
+          <h3>{{ tip.title }}</h3>
+          <p>{{ tip.text }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="safety-questions">
+    <h3 id="safety-questions" class="help-section-title">
+      <i class="bi bi-question-lg" aria-hidden="true"></i>
+      أسئلة عن الأمان
+    </h3>
+    <app-faq-list [items]="questions" />
+  </section>
+</article>

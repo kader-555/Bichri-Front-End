@@ -1,7 +1,8 @@
-import { Component, DOCUMENT, effect, inject } from '@angular/core';
+import { Component, DOCUMENT, ElementRef, effect, inject, viewChild } from '@angular/core';
 import { AuthModalService } from '../../../services/auth-modal.service';
 import { LoginComponent } from '../login/login.component';
 import { RegisterComponent } from '../register/register.component';
+import { DialogFocus, trapTab } from '../../../shared/dialog-focus';
 
 @Component({
   selector: 'app-auth-modal',
@@ -13,12 +14,29 @@ import { RegisterComponent } from '../register/register.component';
 export class AuthModalComponent {
   protected modal = inject(AuthModalService);
   private document = inject(DOCUMENT);
+  private focus = new DialogFocus(this.document);
+
+  /** Defined only while the popup is rendered. */
+  private dialog = viewChild<ElementRef<HTMLElement>>('dialog');
 
   constructor() {
     // Lock page scroll while the popup is open.
     effect(() => {
       this.document.body.classList.toggle('auth-modal-open', this.modal.isOpen());
     });
+
+    // Focus the first field when the popup appears, give focus back when it closes.
+    let wasOpen = false;
+    effect(() => {
+      const dialog = this.dialog()?.nativeElement;
+      if (dialog && !wasOpen) this.focus.opened(dialog, 'input');
+      if (!dialog && wasOpen) this.focus.closed();
+      wasOpen = !!dialog;
+    });
+  }
+
+  onKeydown(event: KeyboardEvent, dialog: HTMLElement): void {
+    trapTab(event, dialog);
   }
 
   onBackdropClick(event: MouseEvent): void {

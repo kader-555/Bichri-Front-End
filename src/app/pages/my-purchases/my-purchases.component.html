@@ -1,0 +1,18 @@
+<main class="my-purchases-page" dir="rtl">
+  <div class="container">
+    <header class="my-purchases-head">
+      <h1 class="heading-primary">مشترياتي</h1>
+      <p>هنا ستجد المنتجات التي طلبتها عبر بيشري.</p>
+    </header>
+
+    <div class="my-purchases-card">
+      <app-empty-state
+        image="/images/no_result.webp"
+        title="لا توجد مشتريات بعد"
+        message="عندما تطلب منتجًا سيظهر هنا لتتابعه بسهولة."
+      >
+        <a routerLink="/products" class="btn btn-accent">تصفّح المنتجات</a>
+      </app-empty-state>
+    </div>
+  </div>
+</main>

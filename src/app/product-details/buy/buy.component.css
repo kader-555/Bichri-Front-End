@@ -196,6 +196,16 @@ a.buy-button {
   font-size: 16px;
 }
 
+.safety-link {
+  color: var(--color-accent3);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.safety-link:hover {
+  color: var(--color-black);
+}
+
 /* One-column layout: not sticky */
 @media (width < 1280px) {
   :host {

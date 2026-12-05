@@ -14,10 +14,10 @@
             {{sellerName}}
         </p>
         @if (reviewCount > 0 ) {
-            <rating
+            <app-rating
             [rating]="averageRating"
             [reviewCount]="reviewCount"
-        ></rating>
+        ></app-rating>
         } @else {
             <p>لا توجد تقييمات بعد</p>
         }

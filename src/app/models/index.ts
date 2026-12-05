@@ -4,6 +4,7 @@ export type { City } from './city.model';
 export type { Product, ProductPayload, ProductFilters, LikeState, PriceRange } from './product.model';
 export type { ProductCard } from './product-card.model';
 export type { ProductImage } from './product-image.model';
+export { coverImage } from './product-image.model';
 export type { Rating } from './rating.model';
 export type { User, SellerProfile } from './user.model';
 export type { Paginated } from './paginated.model';

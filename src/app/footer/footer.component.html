@@ -15,11 +15,17 @@
                             {{group.title}}
                         </h2>
                         <ul class="footer-links list-unstyled m-0 p-0">
-                            @for (link of group.links; track link) {
+                            @for (link of group.links; track link.label) {
                                 <li>
-                                    <a href="#" class="footer-link">
-                                        {{link}}
-                                    </a>
+                                    @if (link.action) {
+                                        <button type="button" class="footer-link" (click)="onAction(link.action)">
+                                            {{link.label}}
+                                        </button>
+                                    } @else {
+                                        <a [routerLink]="link.route" [queryParams]="link.queryParams" class="footer-link">
+                                            {{link.label}}
+                                        </a>
+                                    }
                                 </li>
                             }
                         </ul>
@@ -31,9 +37,10 @@
         <div
       class="footer-bottom d-flex flex-column flex-md-row align-items-center justify-content-center"
     >
-      <p class="m-0">© 2026 بيشري. جميع الحقوق محفوظة.</p>
-      <a href="#" class="footer-link">الشروط والأحكام</a>
-      <a href="#" class="footer-link">سياسة الخصوصية</a>
+      <p class="m-0">© {{ year }} بيشري. جميع الحقوق محفوظة.</p>
+      @for (link of legalLinks; track link.label) {
+        <a [routerLink]="link.route" class="footer-link">{{ link.label }}</a>
+      }
     </div>
     </div>
 </footer>
