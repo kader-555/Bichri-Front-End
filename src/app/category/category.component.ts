@@ -75,6 +75,13 @@ export class CategoryComponent {
       this.updateArrows();
     });
 
+    // Browser only: start at the first category. When the tiles replace the skeletons,
+    // scroll snapping can leave the row in the middle.
+    afterRenderEffect(() => {
+      this.mainCategories();
+      this.track()?.nativeElement.scrollTo({ left: 0, behavior: 'instant' });
+    });
+
     // Browser only: re-check the arrows when the row is resized.
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {

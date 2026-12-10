@@ -1,28 +1,32 @@
-<a class="seller-link" [routerLink]="['/seller', seller.id]">
-<div class="seller-profile">
-    @if (seller.image; as image) {
-        <img class="seller-avatar" [src]="image" alt="" />
-    }
-    @else {
-        <img class="seller-avatar" src="/images/avatar.png" alt="avatar">
-    }
-    
-    
+<div class="seller-box">
+  <a class="seller-link" [routerLink]="['/seller', seller.id]">
+    <img
+      class="seller-avatar"
+      [src]="seller.image || defaultAvatar"
+      (error)="onAvatarError($event)"
+      alt=""
+    />
 
     <div class="seller-details flex-grow-1">
-        <p class="seller-name">
-            {{sellerName}}
-        </p>
-        @if (reviewCount > 0 ) {
-            <app-rating
-            [rating]="averageRating"
-            [reviewCount]="reviewCount"
-        ></app-rating>
-        } @else {
-            <p>لا توجد تقييمات بعد</p>
-        }
-        
+      <p class="seller-name">{{ sellerName }}</p>
+      @if (reviewCount > 0) {
+        <app-rating [rating]="averageRating" [reviewCount]="reviewCount"></app-rating>
+      } @else {
+        <p class="seller-meta">لا توجد تقييمات بعد</p>
+      }
+      <p class="seller-meta">عضو منذ {{ memberSince }}</p>
     </div>
+
     <i class="bi bi-chevron-left seller-go" aria-hidden="true"></i>
+  </a>
+
+  @if (latestReview; as review) {
+    <figure class="seller-review">
+      <figcaption class="seller-meta">
+        آخر تعليق، من <bdi>{{ review.reviewer_name }}</bdi>
+        (<bdi dir="ltr">{{ review.score }}/5</bdi>)
+      </figcaption>
+      <blockquote class="seller-comment" dir="auto">{{ review.comment }}</blockquote>
+    </figure>
+  }
 </div>
-</a>

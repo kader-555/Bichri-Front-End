@@ -206,9 +206,72 @@ a.buy-button {
   color: var(--color-black);
 }
 
-/* One-column layout: not sticky */
+/* One-column layout: the card itself is not sticky. For buyers, the price and
+   the order button become a bar that stays at the bottom of the screen. */
 @media (width < 1280px) {
   :host {
     position: static;
+  }
+
+  /* Lets the bar stick inside the whole product column */
+  :host:has(.buyer-view),
+  .buyer-view {
+    display: contents;
+  }
+
+  .buyer-view .safety-note {
+    order: 1;
+    margin: 0;
+    border: 1px solid var(--color-grey);
+    background: var(--color-white);
+  }
+
+  .buyer-view .buy-main {
+    order: 2;
+    position: sticky;
+    bottom: 0;
+    z-index: 10; /* above the page, below the header (1020) */
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border: 1px solid var(--color-grey);
+    border-radius: 16px 16px 0 0;
+    background: var(--color-white);
+    box-shadow: 0 -8px 24px rgba(16, 26, 44, 0.08);
+    color: var(--color-black);
+    font-family: var(--font-body);
+  }
+
+  .buyer-view .buy-pricing {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .buyer-view .current-price {
+    gap: 0 6px;
+  }
+
+  .buyer-view .price-amount {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .buyer-view .price-currency {
+    font-size: 14px;
+  }
+
+  .buyer-view .sold-badge {
+    margin-top: 4px;
+  }
+
+  .buyer-view .buy-actions {
+    flex: 0 1 280px;
+    min-width: 136px;
   }
 }

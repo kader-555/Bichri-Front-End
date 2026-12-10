@@ -1,0 +1,17 @@
+@if (products().length > 0) {
+  <section class="seller-products" aria-labelledby="seller-products-title">
+    <div class="seller-products-head">
+      <h2 id="seller-products-title" class="seller-products-title">إعلانات أخرى من البائع</h2>
+      <a class="seller-products-all" [routerLink]="['/seller', sellerId()]">
+        عرض الكل
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="seller-products-grid">
+      @for (item of products(); track item.id) {
+        <app-product-card [product]="item" />
+      }
+    </div>
+  </section>
+}

@@ -1,4 +1,18 @@
-import { parseApiDate } from './date';
+import { formatApiDate, parseApiDate } from './date';
+
+describe('formatApiDate', () => {
+  it('shows day, month and year with Latin digits', () => {
+    const text = formatApiDate('2026-01-15');
+    expect(text).toContain('15');
+    expect(text).toContain('2026');
+  });
+
+  it('leaves the day out with style "month"', () => {
+    const text = formatApiDate('2026-01-15', 'month');
+    expect(text).not.toContain('15');
+    expect(text).toContain('2026');
+  });
+});
 
 describe('parseApiDate', () => {
   it('parses YYYY-MM-DD as a local date (not UTC)', () => {

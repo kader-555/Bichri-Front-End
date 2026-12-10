@@ -1,6 +1,23 @@
 <section class="product-details">
   @if (loading()){
-    <p role="status">جارٍ تحميل المنتج...</p>
+    <div class="product-details-inner">
+      <p class="visually-hidden" role="status">جارٍ تحميل المنتج...</p>
+      <div class="skeleton skeleton-path" aria-hidden="true"></div>
+      <div class="product-details-body" aria-hidden="true">
+        <div class="skeleton-card"><div class="skeleton skeleton-photo"></div></div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-line short"></div>
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-seller"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-button"></div>
+        </div>
+      </div>
+    </div>
   } @else if (notFound()) {
     <app-empty-state
       image="/images/no_result.webp"
@@ -14,7 +31,18 @@
       <a routerLink="/" class="btn btn-light">العودة إلى الرئيسية</a>
     </app-empty-state>
   } @else if (errorMessage()){
-    <p role="alert">{{ errorMessage() }}</p>
+    <app-empty-state
+      role="alert"
+      image="/images/no_result.webp"
+      [title]="errorMessage()"
+      message="تحقّق من اتصالك بالإنترنت ثم أعد المحاولة."
+    >
+      <button type="button" class="btn btn-accent" (click)="retry()">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+        إعادة المحاولة
+      </button>
+      <a routerLink="/products" class="btn btn-light">تصفّح المنتجات</a>
+    </app-empty-state>
   }@else if(product() ; as currentProduct){
     <div class="product-details-inner">
     <app-category-path
@@ -41,6 +69,10 @@
         (deleteProduct)="onDelete()"
       ></app-buy>
     </div>
+
+    @if (!isOwner()) {
+      <app-seller-products [product]="currentProduct" />
+    }
   </div>
   }
   

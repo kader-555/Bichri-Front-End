@@ -1,4 +1,5 @@
 @if (hasPromotions() !== false) {
+  <h1 class="visually-hidden">بيشري: بع واشتري بثقة</h1>
   <app-promo-carousel (loaded)="hasPromotions.set($event > 0)"></app-promo-carousel>
 } @else {
   <app-hero></app-hero>

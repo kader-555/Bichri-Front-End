@@ -22,6 +22,7 @@
 /* Status + city chips */
 .info-row {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -72,6 +73,16 @@
   overflow-wrap: anywhere;
 }
 
+.product-date {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.product-like {
+  margin-inline-start: auto;
+}
+
 /* Description */
 .description-block {
   padding-top: 18px;
@@ -89,6 +100,7 @@
   font-size: 16px;
   line-height: 1.7;
   white-space: pre-line; /* keeps the seller's line breaks */
+  unicode-bidi: plaintext; /* punctuation lands correctly in French or English text */
   overflow-wrap: anywhere;
 }
 

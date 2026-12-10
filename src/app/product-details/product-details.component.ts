@@ -11,11 +11,12 @@ import { Title } from '@angular/platform-browser';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
-import { catchError,finalize,of,switchMap } from 'rxjs';
+import { BehaviorSubject,catchError,combineLatest,finalize,of,switchMap } from 'rxjs';
 import { ImagesComponent } from './images/images.component';
 import { CategoryPathComponent } from './category-path/category-path.component';
 import { ContentComponent } from './content/content.component';
 import { BuyComponent } from './buy/buy.component';
+import { SellerProductsComponent } from './seller-products/seller-products.component';
 import { ProductService } from '../services/product.service';
 import { EmptyStateComponent } from '../shared/empty-state/empty-state.component';
 
@@ -28,6 +29,7 @@ import type { Category,Product } from '../models';
     CategoryPathComponent,
     ContentComponent,
     BuyComponent,
+    SellerProductsComponent,
     EmptyStateComponent,
     RouterLink,
   ],
@@ -55,6 +57,9 @@ export class ProductDetailsComponent implements OnInit{
   readonly ownerBusy = signal(false);
   readonly ownerError = signal('');
 
+  /** Emits again when the user asks to reload after an error. */
+  private readonly reload$ = new BehaviorSubject<void>(undefined);
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly title = inject(Title);
 
@@ -70,9 +75,9 @@ export class ProductDetailsComponent implements OnInit{
           next : (categories) => this.categories.set(categories),
           error : () => this.categories.set([]),
       });
-    this.route.paramMap 
+    combineLatest([this.route.paramMap, this.reload$])
       .pipe(
-          switchMap((params) => {
+          switchMap(([params]) => {
             const id = Number(params.get('id'));
 
             this.loading.set(true);
@@ -104,6 +109,11 @@ export class ProductDetailsComponent implements OnInit{
         this.product.set(product);
         this.updateTitle(product);
       });
+  }
+
+  /** "Try again" button of the error state. */
+  retry(): void {
+    this.reload$.next();
   }
 
   /** "<product title> | Bichri", or a fallback when the product could not be shown. */

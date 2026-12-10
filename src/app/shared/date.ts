@@ -12,3 +12,12 @@ export function parseApiDate(value: string): Date {
   const [, y, m, d] = match;
   return new Date(Number(y), Number(m) - 1, Number(d));
 }
+
+/** "15 يناير 2026", or "يناير 2026" with style "month". */
+export function formatApiDate(value: string, style: 'day' | 'month' = 'day'): string {
+  return new Intl.DateTimeFormat('ar-u-nu-latn', {
+    day: style === 'day' ? 'numeric' : undefined,
+    month: 'long',
+    year: 'numeric',
+  }).format(parseApiDate(value));
+}

@@ -1,7 +1,100 @@
+:host {
+    display: block;
+}
+
+/* Same side padding as the banner and the categories */
 .product-list {
-    margin: 0px;
-    padding: 20px 10px;
+    padding: 2rem 1rem;
     background-color: var(--color-semi-white);
+}
+
+.product-list-title {
+    margin: 0 0 1rem;
+    color: var(--color-black);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (min-width: 576px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .product-list {
+        padding-inline: 1.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    .product-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.product-list-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 32px 10px;
+    text-align: center;
+}
+
+.product-list-empty p {
+    margin: 0;
+}
+
+/* ----- Loading: same shape as a product card ----- */
+.skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--color-white);
+}
+
+.skeleton {
+    border-radius: 6px;
+    background: var(--color-semi-white);
+    animation: skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.skeleton-photo {
+    aspect-ratio: 202 / 228;
+    border-radius: 8px;
+}
+
+.skeleton-line {
+    height: 16px;
+    width: 80%;
+}
+
+.skeleton-line.short {
+    width: 50%;
+}
+
+@keyframes skeleton-pulse {
+    to { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton { animation: none; }
 }
 
 .product-list-error {
@@ -28,29 +121,30 @@
     color: var(--color-black);
 }
 
-/* Same look as the "عرض الكل" link of the category section */
 .product-list-footer {
     display: flex;
     justify-content: center;
-    padding: 0 10px 20px;
-    background-color: var(--color-semi-white);
+    margin-top: 24px;
 }
 
 .see-all {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    font-size: 0.95rem;
-    font-weight: 600;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0 24px;
+    border: 1px solid var(--color-grey);
+    border-radius: 8px;
+    background: var(--color-white);
     color: var(--color-accent3);
+    font-weight: 700;
     text-decoration: none;
-    border-radius: 0.5rem;
-    padding: 0.25rem 0.5rem;
+    transition: border-color 0.2s ease;
 }
 
 .see-all:hover {
+    border-color: var(--color-accent3);
     color: var(--color-black);
-    background: var(--color-white);
 }
 
 .see-all:focus-visible {

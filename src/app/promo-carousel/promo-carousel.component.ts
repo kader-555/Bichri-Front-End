@@ -37,7 +37,6 @@ const TEXT = {
   browse: 'تصفح المنتجات',
   publish: 'انشر منتجك',
   // Reused from the hero so the wording stays the same.
-  badge: HERO_TEXT.badge,
   trustTitle: HERO_TEXT.trustTitle,
   trustText: HERO_TEXT.trustText,
 } as const;

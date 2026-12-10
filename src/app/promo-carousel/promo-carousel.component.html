@@ -13,7 +13,7 @@
     (touchend)="setTouching(false)"
     (touchcancel)="setTouching(false)"
   >
-    <h2 id="promo-title" class="promo-title">{{ text.title }}</h2>
+    <h2 id="promo-title" class="visually-hidden">{{ text.title }}</h2>
 
     <div class="promo-viewport">
       @if (loading()) {
@@ -38,10 +38,6 @@
                 <!-- Bichri slide (logged-out users): the safe-purchase message. -->
                 <div class="brand-slide">
                   <div class="brand-content">
-                    <span class="brand-badge">
-                      <i class="bi bi-shield-check" aria-hidden="true"></i>
-                      {{ text.badge }}
-                    </span>
                     <p class="brand-title">{{ text.trustTitle }}</p>
                     <p class="brand-text">{{ text.trustText }}</p>
                     <div class="brand-btns">
@@ -55,7 +51,7 @@
                       </a>
                     </div>
                   </div>
-                  <img class="brand-visual" src="/images/hero_illustration.png" alt="" />
+                  <img class="brand-visual" src="/images/hero_illustration.webp" alt="" />
                 </div>
               } @else {
                 @let promo = slide.promo;

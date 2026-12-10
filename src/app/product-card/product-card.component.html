@@ -12,11 +12,11 @@
         [routerLink]="['/product', product.id]"
         class="product-card-link stretched-link"
         >
-            <p class="product-card-title">{{ product.title }}</p>
+            <p class="product-card-title" dir="auto">{{ product.title }}</p>
         </a>
 
             <p class="product-card-price d-flex align-items-baseline flex-wrap gap-1 m-0">
-            <span class="price-amount" dir="ltr">{{ product.price }}</span>
+            <span class="price-amount" dir="ltr">{{ product.price | number: '1.0-2' }}</span>
             <span class="price-currency">أوقية جديدة</span>
             </p>
         </div>

@@ -29,8 +29,9 @@
   background-color: var(--color-semi-white);
 }
 
+/* Liked: dark heart on a green circle (a green heart is too faint on white) */
 .like-button.is-liked {
-  color: var(--color-accent1);
+  background-color: var(--color-accent1);
 }
 
 .like-button:focus-visible {
@@ -40,9 +41,9 @@
 
 .like-text {
   color: var(--color-black);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
-  opacity: 0.6;
+  opacity: 0.75;
 }
 
 /* Own product: shows the count, not clickable */
@@ -51,6 +52,6 @@
   opacity: 0.45;
 }
 
-.like-button:disabled:hover {
+.like-button:disabled:not(.is-liked):hover {
   background-color: transparent;
 }

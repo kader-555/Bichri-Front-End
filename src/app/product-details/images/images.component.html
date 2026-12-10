@@ -6,6 +6,7 @@
   [alt]="productTitle"
   (error)="onImageError($event)"
 />
+    @if (orderedImages.length > 1) {
     <div class="thumbnails-container">
        @for(image of orderedImages; track image.id;let index = $index){
             <button
@@ -13,7 +14,7 @@
              class="thumbnail-button"
              [class.selected]="currentImage.id === image.id"
              [attr.aria-pressed]="currentImage.id === image.id"
-             [attr.aria-label]="'عرض الصورة' + (index+1)"
+             [attr.aria-label]="'عرض الصورة ' + (index + 1)"
              (click)="selectImage(image)"
              >
              <img
@@ -23,9 +24,9 @@
                 alt=""
                 />
              </button>
-            
        }
     </div>
+    }
 </div>
 } @else {
   <div class="product-images">

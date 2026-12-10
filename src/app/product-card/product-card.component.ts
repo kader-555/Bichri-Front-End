@@ -1,11 +1,12 @@
 import { Component, Input } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { LikeComponent } from '../like/like.component';
 import { RouterLink } from '@angular/router';
 import type { ProductCard } from '../models';
 
 @Component({
   selector: 'app-product-card',
-  imports: [LikeComponent, RouterLink],
+  imports: [LikeComponent, RouterLink, DecimalPipe],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.css',
 })

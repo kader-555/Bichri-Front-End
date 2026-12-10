@@ -58,6 +58,7 @@
   margin: 0;
   /* Room so the hover lift and focus ring are not cut off. */
   padding: 0.5rem 0.25rem;
+  scroll-padding-inline: 0.25rem; /* same as the padding, so the first tile snaps at 0 */
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -69,9 +70,9 @@
   display: none; /* Chrome, Safari */
 }
 
-/* Mobile: about 4.5 tiles visible, so users see there is more to swipe. */
+/* Mobile: about 3.5 tiles visible, so users see there is more to swipe. */
 .category-item {
-  flex: 0 0 calc((100% - 3.5 * var(--tile-gap)) / 4.5);
+  flex: 0 0 calc((100% - 3 * var(--tile-gap)) / 3.5);
   scroll-snap-align: start;
 }
 

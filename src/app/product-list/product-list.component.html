@@ -1,27 +1,48 @@
-@if (loadFailed()) {
-    <div class="product-list-error" role="alert">
-        <span>
-            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
-            تعذّر تحميل المنتجات
-        </span>
-        <button type="button" class="btn btn-sm retry-btn" (click)="load()">
-            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
-            إعادة المحاولة
-        </button>
-    </div>
-} @else {
-    <div class="product-list row g-3">
-        @for(product of products(); track product.id){
-            <div class="col-6 col-md-4 col-lg-2">
-                <app-product-card [product]="product" ></app-product-card> 
-            </div>
-        }
-    </div>
-}
+<section class="product-list" aria-labelledby="latest-title" [attr.aria-busy]="loading()">
+  <h2 id="latest-title" class="product-list-title">أحدث المنتجات</h2>
 
-<div class="product-list-footer">
-    <a routerLink="/products" class="see-all">
+  @if (loadFailed()) {
+    <div class="product-list-error" role="alert">
+      <span>
+        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+        تعذّر تحميل المنتجات
+      </span>
+      <button type="button" class="btn btn-sm retry-btn" (click)="load()">
+        <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+        إعادة المحاولة
+      </button>
+    </div>
+  } @else if (loading()) {
+    <p class="visually-hidden" role="status">جارٍ تحميل المنتجات...</p>
+    <div class="product-grid" aria-hidden="true">
+      @for (i of skeletons; track i) {
+        <div class="skeleton-card">
+          <div class="skeleton skeleton-photo"></div>
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line short"></div>
+        </div>
+      }
+    </div>
+  } @else if (products().length === 0) {
+    <div class="product-list-empty">
+      <p>لا توجد منتجات متاحة بعد. كن أول من ينشر.</p>
+      <a routerLink="/publish" class="btn btn-accent">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+        انشر منتجك
+      </a>
+    </div>
+  } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+
+    <div class="product-list-footer">
+      <a routerLink="/products" class="see-all">
         عرض كل المنتجات
         <i class="bi bi-chevron-left" aria-hidden="true"></i>
-    </a>
-</div>
+      </a>
+    </div>
+  }
+</section>

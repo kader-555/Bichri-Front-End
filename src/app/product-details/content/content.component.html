@@ -17,13 +17,20 @@
                 {{ city.name }}
             </span>
         }
+        <app-like class="product-like" [product]="card" />
     </div>
 
-    <h1 class="product-title">
-        {{ product.title }}
-    </h1>
+    <div>
+        <h1 class="product-title">
+            {{ product.title }}
+        </h1>
+        <p class="product-date">نُشر في {{ publishedOn }}</p>
+    </div>
 
-    <app-user-profile [seller]="product.seller"></app-user-profile>
+    <div>
+        <h2 class="section-label">البائع</h2>
+        <app-user-profile [seller]="product.seller"></app-user-profile>
+    </div>
 
     <div class="description-block">
         <h2 class="section-label">الوصف</h2>
